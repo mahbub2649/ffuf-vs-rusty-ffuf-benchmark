@@ -1,0 +1,16 @@
+diff --git a/pkg/engine/job.go b/pkg/engine/job.go
+index ed288cc..352c8c0 100644
+--- a/pkg/engine/job.go
++++ b/pkg/engine/job.go
+@@ -357,7 +357,10 @@ func (j *Job) startExecution(ctx jobContext) {
+ 		// Handle the rate & thread limiting
+ 		threadlimiter <- true
+ 		// Ratelimiter handles the rate ticker
+-		<-j.Rate.RateLimiter.C
++		// BENCH CONTROL PATCH: only wait on the ticker when -rate is set.
++		if j.Rate.CurrentConfiguredRate() > 0 {
++			<-j.Rate.RateLimiter.C
++		}
+ 
+ 		j.inputMutex.Lock()
+ 		nextInput := j.Input.Value()

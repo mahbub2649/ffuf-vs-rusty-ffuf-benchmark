@@ -1,0 +1,175 @@
+{
+ "R1 request integrity & exact results (100k)": {
+  "go": {
+   "wall_s": 22.69,
+   "requests_received": 100000,
+   "unique_paths": 100000,
+   "duplicate_requests": 0,
+   "expected_results": 4632,
+   "reported_results": 4632,
+   "missing": 0,
+   "spurious": 0,
+   "wrong_status": 0
+  },
+  "rs": {
+   "wall_s": 2.38,
+   "requests_received": 100000,
+   "unique_paths": 100000,
+   "duplicate_requests": 0,
+   "expected_results": 4632,
+   "reported_results": 4632,
+   "missing": 0,
+   "spurious": 0,
+   "wrong_status": 0
+  }
+ },
+ "R2 flaky target: 10% connection resets (20k x3)": {
+  "go": {
+   "expected_results": 927,
+   "trials": [
+    {
+     "wall_s": 5.84,
+     "found": 927,
+     "missing": 0,
+     "spurious": 0,
+     "errors_reported": 0,
+     "requests_sent": 22210
+    },
+    {
+     "wall_s": 5.27,
+     "found": 927,
+     "missing": 0,
+     "spurious": 0,
+     "errors_reported": 0,
+     "requests_sent": 22151
+    },
+    {
+     "wall_s": 5.26,
+     "found": 927,
+     "missing": 0,
+     "spurious": 0,
+     "errors_reported": 0,
+     "requests_sent": 22217
+    }
+   ],
+   "avg_missing": 0.0,
+   "recall_pct": 100.0
+  },
+  "rs": {
+   "expected_results": 927,
+   "trials": [
+    {
+     "wall_s": 1.24,
+     "found": 927,
+     "missing": 0,
+     "spurious": 0,
+     "errors_reported": 0,
+     "requests_sent": 22230
+    },
+    {
+     "wall_s": 1.11,
+     "found": 927,
+     "missing": 0,
+     "spurious": 0,
+     "errors_reported": 0,
+     "requests_sent": 22287
+    },
+    {
+     "wall_s": 1.33,
+     "found": 927,
+     "missing": 0,
+     "spurious": 0,
+     "errors_reported": 0,
+     "requests_sent": 22348
+    }
+   ],
+   "avg_missing": 0.0,
+   "recall_pct": 100.0
+  }
+ },
+ "R3 -maxtime 5 against a hanging target": {
+  "go": {
+   "maxtime_s": 5,
+   "wall_s": 120.1,
+   "overrun_s": 115.1,
+   "exit_code": 0
+  },
+  "rs": {
+   "maxtime_s": 5,
+   "wall_s": 5.13,
+   "overrun_s": 0.13,
+   "exit_code": 0
+  }
+ },
+ "R4 request timeouts (-timeout 2, 100 hanging reqs)": {
+  "go": {
+   "wall_s": 8.11,
+   "errors_reported": 100,
+   "expected_errors": 100,
+   "exit_code": 0
+  },
+  "rs": {
+   "wall_s": 8.13,
+   "errors_reported": 100,
+   "expected_errors": 100,
+   "exit_code": 0
+  }
+ },
+ "R5 decompression bomb (512 MiB gzip x40)": {
+  "go": {
+   "wall_s": 0.24,
+   "peak_ws_mb": 233.0,
+   "peak_private_mb": 273.5,
+   "results": 40,
+   "exit_code": 0
+  },
+  "rs": {
+   "wall_s": 0.19,
+   "peak_ws_mb": 81.5,
+   "peak_private_mb": 119.3,
+   "results": 40,
+   "exit_code": 0
+  }
+ },
+ "R6 dead target (connection refused, 2k)": {
+  "go": {
+   "wall_s": 0.82,
+   "errors_reported": 2000,
+   "expected_errors": 2000,
+   "exit_code": 0
+  },
+  "rs": {
+   "wall_s": 0.34,
+   "errors_reported": 2000,
+   "expected_errors": 2000,
+   "exit_code": 0
+  }
+ },
+ "R7 wire fidelity of tricky payloads": {
+  "go": [
+   "/raw/%2e%2e/admin",
+   "/raw/%C3%BCn%C3%AF",
+   "/raw/..%2f..%2fetc",
+   "/raw/../../etc/passwd",
+   "/raw/./.",
+   "/raw/a%20b",
+   "/raw/a//b",
+   "/raw/frag",
+   "/raw/q?a=1&b=2",
+   "/raw/x%22y"
+  ],
+  "rs": [
+   "/raw/%2e%2e/admin",
+   "/raw/%C3%BCn%C3%AF",
+   "/raw/..%2f..%2fetc",
+   "/raw/../../etc/passwd",
+   "/raw/./.",
+   "/raw/a%20b",
+   "/raw/a//b",
+   "/raw/frag",
+   "/raw/q?a=1&b=2",
+   "/raw/x%22y"
+  ],
+  "identical": true
+ }
+}

@@ -1,0 +1,24 @@
+PASS  basic 10k, default matchers  results=442
+PASS  mc all + fc 404              results=442
+PASS  size/word/line filters       results=188
+PASS  regex matcher                results=10000
+PASS  regex filter w/ keyword      results=0
+PASS  matcher and-mode             results=105
+PASS  filter and-mode              results=442
+PASS  extensions                   results=138
+PASS  wordlist comments            results=8
+PASS  clusterbomb                  results=27
+PASS  pitchfork                    results=9
+PASS  sniper                       results=6
+PASS  POST data + header           results=3
+PASS  raw request file             results=3
+PASS  encoders                     results=9
+PASS  path traversal kept          results=9
+PASS  gzip bodies                  results=42
+PASS  redirect follow              results=345
+PASS  recursion greedy             results=531
+PASS  recursion default (301)      results=674
+PASS  autocalibration              results=337
+PASS  ignore-body                  results=42
+
+22/22 scenarios produce identical result sets

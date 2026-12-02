@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rusty ffuf Beginner Guide</title>
+<style>
+:root {
+  --bg: #fbfaf7; --surface: #ffffff; --text: #1d1f23; --muted: #5d6470; --line: #e3e1da;
+  --accent: #2f6fdb; --bad: #c2412d; --good: #1f8a4c; --warn: #b7791f;
+  --code-bg: #f3f1ec; --term-bg: #1b1d22; --term-text: #e4e6ea; --term-muted: #8b93a1; --term-hit: #7fd49b;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b; --surface: #1d2025; --text: #e7e8ea; --muted: #9aa1ac; --line: #30343b;
+    --accent: #6ea0ff; --bad: #ff7a63; --good: #4cc77f; --warn: #e6b35a;
+    --code-bg: #23262c; --term-bg: #0f1013;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171b; --surface: #1d2025; --text: #e7e8ea; --muted: #9aa1ac; --line: #30343b;
+  --accent: #6ea0ff; --bad: #ff7a63; --good: #4cc77f; --warn: #e6b35a;
+  --code-bg: #23262c; --term-bg: #0f1013;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 40px 16px 80px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.35rem; margin: 52px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+h2 .step { display: inline-block; min-width: 30px; height: 30px; line-height: 30px; text-align: center;
+  border-radius: 50%; background: var(--accent); color: #fff; font-size: .95rem; margin-right: 8px; }
+h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+p { margin: 0 0 14px; }
+.lede { color: var(--muted); font-size: 1.08rem; }
+code { font-family: var(--mono); font-size: .9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { font-family: var(--mono); font-size: 13.5px; line-height: 1.55; border-radius: 8px;
+  padding: 14px 16px; overflow-x: auto; margin: 0 0 16px; }
+pre.cmd { background: var(--code-bg); border: 1px solid var(--line); }
+pre.term { background: var(--term-bg); color: var(--term-text); }
+pre code { background: none; padding: 0; font-size: inherit; }
+.term .m { color: var(--term-muted); } .term .h { color: var(--term-hit); }
+.cmt { color: var(--muted); }
+.note, .warn, .tip { border-radius: 8px; padding: 12px 16px; margin: 0 0 16px; border: 1px solid var(--line); background: var(--surface); }
+.note { border-left: 4px solid var(--accent); }
+.warn { border-left: 4px solid var(--bad); }
+.tip  { border-left: 4px solid var(--good); }
+.note p:last-child, .warn p:last-child, .tip p:last-child { margin: 0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+td code { white-space: nowrap; }
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 20px; margin: 24px 0; }
+nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+nav.toc a { color: var(--accent); text-decoration: none; }
+nav.toc a:hover { text-decoration: underline; }
+ol, ul { padding-left: 22px; margin: 0 0 14px; } li { margin-bottom: 5px; }
+.anat { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 16px; }
+.anat div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .92rem; }
+.anat b { display: block; font-family: var(--mono); font-size: .9rem; margin-bottom: 2px; }
+@media (max-width: 640px) { nav.toc ol { columns: 1; } h1 { font-size: 1.6rem; } }
+.foot { color: var(--muted); font-size: .85rem; margin-top: 48px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Rusty ffuf for absolute beginners</h1>
+<p class="lede">A hands-on guide to web fuzzing with the Rust port of ffuf. You'll practise on a safe test server running on your own machine, so nothing here touches the internet.</p>
+
+<div class="warn">
+<p><strong>Only fuzz what you're allowed to.</strong> ffuf sends thousands of requests per second. Pointing it at a website you don't own, or that isn't in a bug-bounty or pentest scope you've been given, can be illegal and can knock the site over. Practise on the local test server below, or on a lab like a CTF box you've been invited to attack.</p>
+</div>
+
+<nav class="toc">
+<ol>
+  <li><a href="#what">What fuzzing is</a></li>
+  <li><a href="#build">Build the tool</a></li>
+  <li><a href="#target">Start a practice target</a></li>
+  <li><a href="#first">Your first scan</a></li>
+  <li><a href="#read">Reading the output</a></li>
+  <li><a href="#filter">Cutting the noise: matchers &amp; filters</a></li>
+  <li><a href="#ac">Let it filter for you: -ac</a></li>
+  <li><a href="#where">Fuzzing other places</a></li>
+  <li><a href="#multi">Two wordlists at once</a></li>
+  <li><a href="#more">Extensions &amp; recursion</a></li>
+  <li><a href="#speed">Speed and politeness</a></li>
+  <li><a href="#save">Saving results</a></li>
+  <li><a href="#interactive">Pause and adjust mid-scan</a></li>
+  <li><a href="#oops">Common mistakes</a></li>
+  <li><a href="#cheat">Cheat sheet</a></li>
+</ol>
+</nav>
+
+<h2 id="what"><span class="step">1</span>What fuzzing is</h2>
+<p>A website has pages you can see (<code>/</code>, <code>/about</code>) and pages nobody links to (<code>/admin</code>, <code>/backup.zip</code>, <code>/.git/</code>). You can't see a list of them, but you can <em>guess</em>: ask for <code>/admin</code>, then <code>/login</code>, then <code>/test</code>, and so on through a long list of common names. Pages that answer differently from "not found" are interesting.</p>
+<p>ffuf automates that. You give it:</p>
+<ul>
+  <li>a <strong>wordlist</strong>: a text file with one guess per line, and</li>
+  <li>a <strong>URL with the word <code>FUZZ</code> in it</strong>: ffuf replaces <code>FUZZ</code> with each word and sends the request.</li>
+</ul>
+<pre class="cmd"><code>-u http://site/FUZZ   +  wordlist: admin, login, test
+            ↓
+GET http://site/admin
+GET http://site/login
+GET http://site/test</code></pre>
+
+<h2 id="build"><span class="step">2</span>Build the tool</h2>
+<p>You need Rust installed (<code>cargo --version</code> should print something). Then, from the repo folder:</p>
+<pre class="cmd"><code>git clone https://github.com/mahbub2649/rusty-ffuf
+cd rusty-ffuf
+cargo build --release</code></pre>
+<p>The program ends up at <code>rusty-ffuf\target\release\ffuf.exe</code>. To save typing, the rest of this guide assumes you've added that folder to your PATH, or that you run commands from it. Check it works:</p>
+<pre class="cmd"><code>ffuf -V</code></pre>
+<pre class="term"><code>ffuf version: 2.2.0-rust</code></pre>
+<p>Run <code>ffuf -h</code> any time to see every option.</p>
+
+<h2 id="target"><span class="step">3</span>Start a practice target</h2>
+<p>The <a href="https://github.com/mahbub2649/ffuf-vs-rusty-ffuf-benchmark">ffuf-vs-rusty-ffuf-benchmark</a> repo includes a small test web server, so you can't hurt anything. Open a <strong>second terminal</strong> and leave it running:</p>
+<pre class="cmd"><code>git clone https://github.com/mahbub2649/ffuf-vs-rusty-ffuf-benchmark
+cd ffuf-vs-rusty-ffuf-benchmark
+bin\target.exe -addr 127.0.0.1:18080</code></pre>
+<p>Build <code>bin\target.exe</code> first (needs Go): <code>cd target</code>, then <code>go build -o ..\bin\target.exe .</code>, then <code>cd ..</code>. You also need some wordlists. Create them once with:</p>
+<pre class="cmd"><code>python gen_wordlists.py</code></pre>
+<p>That creates <code>wl\1k.txt</code>, <code>10k.txt</code>, <code>100k.txt</code> and more. For real work people use public lists like <em>SecLists</em>; for learning, these are fine.</p>
+
+<h2 id="first"><span class="step">4</span>Your first scan</h2>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/bench/FUZZ -w wl\1k.txt</code></pre>
+<p>That's it: <code>-u</code> is the URL, <code>-w</code> is the wordlist. You'll see a banner, then results, then a progress line:</p>
+<pre class="term"><code><span class="m">        /'___\  /'___\           /'___\
+       /\ \__/ /\ \__/  __  __  /\ \__/
+       ...
+ :: Method           : GET
+ :: URL              : http://127.0.0.1:18080/bench/FUZZ
+ :: Wordlist         : FUZZ: C:\fuzz\ffuf-vs-rusty-ffuf-benchmark\wl\1k.txt
+ :: Matcher          : Response status: 200-299,301,302,307,401,403,405,500
+________________________________________________</span>
+
+<span class="h">cd3f0nspnd              [Status: 200, Size: 290, Words: 42, Lines: 5, Duration: 1ms]</span>
+ugcbln                  [Status: 301, Size: 0, Words: 1, Lines: 1, Duration: 2ms]
+ko2l1t                  [Status: 403, Size: 9, Words: 1, Lines: 1, Duration: 0ms]
+<span class="m">:: Progress: [1000/1000] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::</span></code></pre>
+<p>1,000 guesses, done in well under a second. Notice there's no <code>404</code> in the results: by default ffuf only <em>shows</em> "interesting" status codes (see the <code>Matcher</code> line in the banner).</p>
+
+<h2 id="read"><span class="step">5</span>Reading the output</h2>
+<p>Each result line describes one response:</p>
+<div class="anat">
+  <div><b>cd3f0nspnd</b>the word that was tried</div>
+  <div><b>Status: 200</b>HTTP status. 200 = OK, 301 = redirect, 403 = forbidden (it exists!), 404 = not found</div>
+  <div><b>Size: 290</b>response body length in bytes</div>
+  <div><b>Words: 42</b>number of space-separated words</div>
+  <div><b>Lines: 5</b>number of lines</div>
+  <div><b>Duration: 1ms</b>time until the first byte came back</div>
+</div>
+<div class="tip"><p><strong>Why size, words and lines matter:</strong> many sites answer <code>200 OK</code> for <em>everything</em>, returning their own "page not found" page. Then every guess looks like a hit. But those fake pages all have the same size, so you can filter them out by size. That's the next step.</p></div>
+<p>Add <code>-v</code> for verbose output (full URL and redirect target), or <code>-c</code> for colours on Linux/macOS terminals.</p>
+
+<h2 id="filter"><span class="step">6</span>Cutting the noise: matchers &amp; filters</h2>
+<p>Two kinds of options decide what you see:</p>
+<ul>
+  <li><strong>Matchers (<code>-m…</code>)</strong> say "<em>show</em> responses like this".</li>
+  <li><strong>Filters (<code>-f…</code>)</strong> say "<em>hide</em> responses like this". Filters run after matchers.</li>
+</ul>
+<table>
+<thead><tr><th>What</th><th>Match</th><th>Filter</th><th>Example value</th></tr></thead>
+<tbody>
+<tr><td>Status code</td><td><code>-mc</code></td><td><code>-fc</code></td><td><code>200,301</code> or <code>400-499</code> or <code>all</code></td></tr>
+<tr><td>Size (bytes)</td><td><code>-ms</code></td><td><code>-fs</code></td><td><code>9</code> or <code>0,9</code> or <code>100-200</code></td></tr>
+<tr><td>Word count</td><td><code>-mw</code></td><td><code>-fw</code></td><td><code>1</code></td></tr>
+<tr><td>Line count</td><td><code>-ml</code></td><td><code>-fl</code></td><td><code>5</code></td></tr>
+<tr><td>Text in response (regex)</td><td><code>-mr</code></td><td><code>-fr</code></td><td><code>"admin"</code>, <code>"error|denied"</code></td></tr>
+<tr><td>Response time (ms)</td><td><code>-mt</code></td><td><code>-ft</code></td><td><code>&gt;500</code> or <code>&lt;100</code></td></tr>
+</tbody>
+</table>
+
+<h3>The pattern you'll use most</h3>
+<p>Show <em>everything</em>, then hide what's boring:</p>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/bench/FUZZ -w wl\1k.txt -mc all -fc 404</code></pre>
+<p>"Match all status codes, filter out 404." Now hide the 403 pages too, which are all 9 bytes:</p>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/bench/FUZZ -w wl\1k.txt -mc all -fc 404 -fs 9</code></pre>
+<p>Only show pages whose body contains the text <code>abc</code>:</p>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/bench/FUZZ -w wl\1k.txt -mr "abc"</code></pre>
+<div class="note"><p><strong>How several matchers or filters combine:</strong> by default a response is shown if <em>any</em> matcher matches, and hidden if <em>any</em> filter matches. Use <code>-mmode and</code> or <code>-fmode and</code> to require <em>all</em> of them instead.</p></div>
+
+<h2 id="ac"><span class="step">7</span>Let it filter for you: <code>-ac</code></h2>
+<p>Working out which size to filter can be tedious. <strong>Auto-calibration</strong> does it for you: before the scan, ffuf requests a few random nonsense words, sees what "not found" looks like on this site, and filters that automatically.</p>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/bench/FUZZ -w wl\10k.txt -mc all -ac</code></pre>
+<p>The banner will show <code>Calibration: true</code>, and the boring responses disappear. On a real site this is usually the first thing to try.</p>
+
+<h2 id="where"><span class="step">8</span>Fuzzing other places</h2>
+<p><code>FUZZ</code> can go almost anywhere in the request, not only the path.</p>
+<h3>A URL parameter</h3>
+<pre class="cmd"><code>ffuf -u "http://127.0.0.1:18080/reflect/page?id=FUZZ" -w wl\1k.txt -mc all</code></pre>
+<h3>A header (e.g. finding virtual hosts)</h3>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/proto/x -w wl\1k.txt -H "Host: FUZZ.example.com" -mc all</code></pre>
+<h3>A POST form or JSON body</h3>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/reflect/login -w wl\1k.txt -X POST ^
+     -H "Content-Type: application/x-www-form-urlencoded" ^
+     -d "user=admin&amp;pass=FUZZ" -mc all</code></pre>
+<p><code>-X</code> sets the method, <code>-d</code> sets the body, <code>-H</code> adds a header (repeat <code>-H</code> for more). In Windows <code>cmd</code>, <code>^</code> continues a command on the next line; in PowerShell use a backtick <code>`</code>, and in bash a backslash <code>\</code>.</p>
+<h3>A whole request copied from your browser or Burp</h3>
+<p>Save the raw request to a file, put <code>FUZZ</code> where you want it, then:</p>
+<pre class="cmd"><code>ffuf -request req.txt -request-proto http -w wl\1k.txt</code></pre>
+
+<h2 id="multi"><span class="step">9</span>Two wordlists at once</h2>
+<p>Give each wordlist its own keyword with <code>wordlist:KEYWORD</code>:</p>
+<pre class="cmd"><code>ffuf -u "http://127.0.0.1:18080/reflect/USER-PASS" -w users.txt:USER -w passwords.txt:PASS -mc all</code></pre>
+<ul>
+  <li><strong>clusterbomb</strong> (default): tries <em>every combination</em>. 10 users × 100 passwords = 1,000 requests.</li>
+  <li><strong>pitchfork</strong> (<code>-mode pitchfork</code>): goes through both lists side by side, line 1 with line 1, line 2 with line 2.</li>
+</ul>
+
+<h2 id="more"><span class="step">10</span>Extensions &amp; recursion</h2>
+<h3>Try file extensions</h3>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/bench/FUZZ -w wl\1k.txt -e .php,.bak,.txt -mc all -fc 404</code></pre>
+<p>Each word is also tried with each extension: <code>admin</code>, <code>admin.php</code>, <code>admin.bak</code>, <code>admin.txt</code>.</p>
+<h3>Go deeper into folders it finds</h3>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/bench/FUZZ -w wl\1k.txt -recursion -recursion-depth 1 -mc all -fc 404</code></pre>
+<p>When ffuf finds a directory, it queues a new scan inside it (<code>/found/FUZZ</code>). The URL must <strong>end</strong> with <code>FUZZ</code> for this. Always set <code>-recursion-depth</code>, or a big site can keep you busy forever.</p>
+
+<h2 id="speed"><span class="step">11</span>Speed and politeness</h2>
+<table>
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>-t 40</code></td><td>Requests in flight at once (default 40). More is faster, but harder on the server.</td></tr>
+<tr><td><code>-rate 50</code></td><td>Never send more than 50 requests per second. Use this on real targets.</td></tr>
+<tr><td><code>-p 0.5</code></td><td>Pause 0.5 s after each request (or a random range like <code>0.1-1.0</code>).</td></tr>
+<tr><td><code>-timeout 10</code></td><td>Give up on a request after 10 s (default 10).</td></tr>
+<tr><td><code>-maxtime 300</code></td><td>Stop the whole scan after 300 s, even if the server hangs.</td></tr>
+<tr><td><code>-sf</code> / <code>-se</code></td><td>Stop automatically if almost everything is 403, or if lots of requests fail. A sign you're being blocked.</td></tr>
+<tr><td><code>-x http://127.0.0.1:8080</code></td><td>Send everything through a proxy such as Burp so you can inspect it.</td></tr>
+</tbody>
+</table>
+<div class="tip"><p>Rusty ffuf is very fast: tens of thousands of requests per second on a local server. That's great for labs and rude on real sites. On anything that isn't yours, start with <code>-rate 50</code> or lower.</p></div>
+
+<h2 id="save"><span class="step">12</span>Saving results</h2>
+<pre class="cmd"><code>ffuf -u http://127.0.0.1:18080/bench/FUZZ -w wl\10k.txt -mc all -fc 404 -o results.html -of html</code></pre>
+<table>
+<thead><tr><th>Option</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>-o file -of json</code></td><td>JSON (the default format), easy to process with scripts</td></tr>
+<tr><td><code>-of html</code></td><td>A searchable HTML table you can open in a browser</td></tr>
+<tr><td><code>-of csv</code> / <code>-of md</code></td><td>Spreadsheet or Markdown table</td></tr>
+<tr><td><code>-o results -of all</code></td><td>All formats at once (<code>results.json</code>, <code>results.html</code>, …)</td></tr>
+<tr><td><code>-od responses\</code></td><td>Save the full request and response of every hit as a file</td></tr>
+<tr><td><code>-s</code></td><td>Silent: print only the matching words. Handy for piping into other tools.</td></tr>
+<tr><td><code>-json</code></td><td>Print each result as one JSON line</td></tr>
+</tbody>
+</table>
+
+<h2 id="interactive"><span class="step">13</span>Pause and adjust mid-scan</h2>
+<p>Too much noise halfway through a long scan? Don't restart it. Press <strong>Enter</strong> to pause, and you get a prompt:</p>
+<pre class="term"><code><span class="m">[INFO] ------ PAUSING ------</span>
+entering interactive mode
+type "help" for a list of commands, or ENTER to resume.
+&gt; <span class="h">fs 9</span>
+<span class="m">[INFO] New response size filter value set</span>
+&gt; <span class="h">rate 100</span>
+&gt; <span class="h">show</span>
+&gt; <span class="m">(press Enter to resume)</span></code></pre>
+<p>Useful commands: <code>fc</code>, <code>fs</code>, <code>fw</code>, <code>fl</code>, <code>ft</code> set a filter (<code>none</code> removes it); <code>afc</code>, <code>afs</code>, … add to one; <code>rate N</code>; <code>show</code>; <code>savejson file.json</code>; <code>queueshow</code> and <code>queueskip</code> for recursion jobs; <code>help</code>. Use <code>-noninteractive</code> to turn this off, e.g. in scripts.</p>
+
+<h2 id="oops"><span class="step">14</span>Common mistakes</h2>
+<table>
+<thead><tr><th>You see</th><th>Why</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><code>Keyword FUZZ defined, but not found…</code></td><td>The URL, header or body has no <code>FUZZ</code> in it.</td><td>Put <code>FUZZ</code> where the guesses should go. It's case-sensitive.</td></tr>
+<tr><td><code>-u flag or -request flag is required</code></td><td>No target given.</td><td>Add <code>-u http://…</code></td></tr>
+<tr><td>Thousands of results, all the same size</td><td>The site answers 200 to everything.</td><td>Add <code>-ac</code>, or <code>-fs &lt;that size&gt;</code>.</td></tr>
+<tr><td>No results at all</td><td>Default matcher hides the codes you care about, or a filter is too broad.</td><td>Try <code>-mc all</code> with no filters, then narrow down.</td></tr>
+<tr><td><code>Errors: 1000</code>, nothing works</td><td>Server not running, wrong port, or <code>http</code> vs <code>https</code>.</td><td>Open the URL in a browser first.</td></tr>
+<tr><td>Errors climb after a while</td><td>You're being rate-limited or blocked.</td><td>Lower <code>-t</code>, add <code>-rate</code>, add <code>-se</code>.</td></tr>
+<tr><td>A word with <code>&amp;</code> or spaces breaks the command</td><td>The shell treats them specially.</td><td>Put the URL and <code>-d</code> data in double quotes.</td></tr>
+</tbody>
+</table>
+
+<h2 id="cheat"><span class="step">15</span>Cheat sheet</h2>
+<pre class="cmd"><code><span class="cmt"># find hidden pages, auto-filter the junk</span>
+ffuf -u https://target/FUZZ -w words.txt -ac
+
+<span class="cmt"># show everything except 404, also try extensions</span>
+ffuf -u https://target/FUZZ -w words.txt -mc all -fc 404 -e .php,.bak
+
+<span class="cmt"># guess a parameter value, hide 1234-byte "invalid" pages</span>
+ffuf -u "https://target/item?id=FUZZ" -w ids.txt -fs 1234
+
+<span class="cmt"># subdomains / virtual hosts</span>
+ffuf -u https://target/ -H "Host: FUZZ.target" -w subs.txt -ac
+
+<span class="cmt"># login form, show responses that don't say "invalid"</span>
+ffuf -u https://target/login -X POST -d "user=admin&amp;pass=FUZZ" ^
+     -H "Content-Type: application/x-www-form-urlencoded" -w pw.txt -fr "invalid"
+
+<span class="cmt"># be polite: 20 req/s, stop after 10 minutes, save an HTML report</span>
+ffuf -u https://target/FUZZ -w words.txt -ac -rate 20 -maxtime 600 -o report.html -of html</code></pre>
+
+<p class="foot">Rusty ffuf accepts the same options as the original Go ffuf, so any ffuf tutorial or command you find online works here too. Run <code>ffuf -h</code> for the full list.</p>
+</main>
+</body>
+</html>

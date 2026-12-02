@@ -1,0 +1,2505 @@
+{
+ "startup (1 request)": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/bench/FUZZ",
+   "-w",
+   "wl/one.txt"
+  ],
+  "expected_requests": 1,
+  "go": {
+   "wall_s": 0.06836565000048722,
+   "wall_min_s": 0.06250879999970493,
+   "wall_max_s": 0.07606959999975516,
+   "cpu_s": 0.0625,
+   "peak_ws_mb": 13.873046875,
+   "peak_private_mb": 47.314453125,
+   "server_requests": 1.0,
+   "req_per_s": 14.6272287324537,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 10,
+   "raw": [
+    {
+     "wall": 0.07606959999975516,
+     "cpu": 0.078125,
+     "user": 0.03125,
+     "kernel": 0.046875,
+     "peak_ws_mb": 13.87109375,
+     "peak_private_mb": 47.390625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06994490000033693,
+     "cpu": 0.0625,
+     "user": 0.015625,
+     "kernel": 0.046875,
+     "peak_ws_mb": 13.80859375,
+     "peak_private_mb": 47.28125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06610149999869463,
+     "cpu": 0.0625,
+     "user": 0.0,
+     "kernel": 0.0625,
+     "peak_ws_mb": 13.921875,
+     "peak_private_mb": 47.42578125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06354629999987083,
+     "cpu": 0.0625,
+     "user": 0.0,
+     "kernel": 0.0625,
+     "peak_ws_mb": 13.88671875,
+     "peak_private_mb": 47.4296875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06652600000052189,
+     "cpu": 0.0625,
+     "user": 0.015625,
+     "kernel": 0.046875,
+     "peak_ws_mb": 13.7578125,
+     "peak_private_mb": 47.23046875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.0677386999996088,
+     "cpu": 0.078125,
+     "user": 0.015625,
+     "kernel": 0.0625,
+     "peak_ws_mb": 13.90234375,
+     "peak_private_mb": 47.34765625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06250879999970493,
+     "cpu": 0.046875,
+     "user": 0.015625,
+     "kernel": 0.03125,
+     "peak_ws_mb": 13.92578125,
+     "peak_private_mb": 47.40625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.07241029999931925,
+     "cpu": 0.0625,
+     "user": 0.046875,
+     "kernel": 0.015625,
+     "peak_ws_mb": 13.82421875,
+     "peak_private_mb": 47.24609375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06966789999933098,
+     "cpu": 0.0625,
+     "user": 0.0,
+     "kernel": 0.0625,
+     "peak_ws_mb": 13.875,
+     "peak_private_mb": 47.265625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06899260000136564,
+     "cpu": 0.09375,
+     "user": 0.03125,
+     "kernel": 0.0625,
+     "peak_ws_mb": 13.734375,
+     "peak_private_mb": 47.04296875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 0.06871890000002168,
+   "wall_min_s": 0.06260310000106983,
+   "wall_max_s": 0.09957109999959357,
+   "cpu_s": 0.0625,
+   "peak_ws_mb": 13.849609375,
+   "peak_private_mb": 47.3828125,
+   "server_requests": 1.0,
+   "req_per_s": 14.552037357985714,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 10,
+   "raw": [
+    {
+     "wall": 0.06609609999941313,
+     "cpu": 0.0625,
+     "user": 0.015625,
+     "kernel": 0.046875,
+     "peak_ws_mb": 13.83203125,
+     "peak_private_mb": 47.38671875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06260310000106983,
+     "cpu": 0.046875,
+     "user": 0.0,
+     "kernel": 0.046875,
+     "peak_ws_mb": 13.875,
+     "peak_private_mb": 47.3828125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.09957109999959357,
+     "cpu": 0.09375,
+     "user": 0.015625,
+     "kernel": 0.078125,
+     "peak_ws_mb": 13.9453125,
+     "peak_private_mb": 47.55078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06881280000015977,
+     "cpu": 0.0625,
+     "user": 0.03125,
+     "kernel": 0.03125,
+     "peak_ws_mb": 13.984375,
+     "peak_private_mb": 47.3828125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06614669999908074,
+     "cpu": 0.0625,
+     "user": 0.0,
+     "kernel": 0.0625,
+     "peak_ws_mb": 13.94140625,
+     "peak_private_mb": 47.5078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06862499999988358,
+     "cpu": 0.0625,
+     "user": 0.015625,
+     "kernel": 0.046875,
+     "peak_ws_mb": 13.74609375,
+     "peak_private_mb": 47.203125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06902059999993071,
+     "cpu": 0.0625,
+     "user": 0.015625,
+     "kernel": 0.046875,
+     "peak_ws_mb": 13.8671875,
+     "peak_private_mb": 47.47265625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06764819999989413,
+     "cpu": 0.078125,
+     "user": 0.0,
+     "kernel": 0.078125,
+     "peak_ws_mb": 13.78125,
+     "peak_private_mb": 47.234375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06969869999920775,
+     "cpu": 0.0625,
+     "user": 0.015625,
+     "kernel": 0.046875,
+     "peak_ws_mb": 13.578125,
+     "peak_private_mb": 46.82421875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.07120080000095186,
+     "cpu": 0.0625,
+     "user": 0.015625,
+     "kernel": 0.046875,
+     "peak_ws_mb": 13.7578125,
+     "peak_private_mb": 47.20703125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 0.052860999999211344,
+   "wall_min_s": 0.04734629999984463,
+   "wall_max_s": 0.09526499999992666,
+   "cpu_s": 0.046875,
+   "peak_ws_mb": 9.912109375,
+   "peak_private_mb": 2.509765625,
+   "server_requests": 1.0,
+   "req_per_s": 18.917538450179137,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 10,
+   "raw": [
+    {
+     "wall": 0.06496810000135156,
+     "cpu": 0.046875,
+     "user": 0.0,
+     "kernel": 0.046875,
+     "peak_ws_mb": 9.921875,
+     "peak_private_mb": 2.515625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.05555089999870688,
+     "cpu": 0.046875,
+     "user": 0.0,
+     "kernel": 0.046875,
+     "peak_ws_mb": 9.9140625,
+     "peak_private_mb": 2.5078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.0832315000006929,
+     "cpu": 0.171875,
+     "user": 0.03125,
+     "kernel": 0.140625,
+     "peak_ws_mb": 9.9140625,
+     "peak_private_mb": 2.5234375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.04795949999970617,
+     "cpu": 0.046875,
+     "user": 0.0,
+     "kernel": 0.046875,
+     "peak_ws_mb": 9.90625,
+     "peak_private_mb": 2.51171875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.047969499999453546,
+     "cpu": 0.046875,
+     "user": 0.0,
+     "kernel": 0.046875,
+     "peak_ws_mb": 9.92578125,
+     "peak_private_mb": 2.5078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.04734629999984463,
+     "cpu": 0.046875,
+     "user": 0.0,
+     "kernel": 0.046875,
+     "peak_ws_mb": 9.91015625,
+     "peak_private_mb": 2.5,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.04909299999962968,
+     "cpu": 0.03125,
+     "user": 0.03125,
+     "kernel": 0.0,
+     "peak_ws_mb": 9.90625,
+     "peak_private_mb": 2.48828125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.05017109999971581,
+     "cpu": 0.046875,
+     "user": 0.0,
+     "kernel": 0.046875,
+     "peak_ws_mb": 9.890625,
+     "peak_private_mb": 2.51171875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.09526499999992666,
+     "cpu": 0.09375,
+     "user": 0.015625,
+     "kernel": 0.078125,
+     "peak_ws_mb": 9.8984375,
+     "peak_private_mb": 2.5078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    },
+    {
+     "wall": 0.06227819999912754,
+     "cpu": 0.046875,
+     "user": 0.03125,
+     "kernel": 0.015625,
+     "peak_ws_mb": 9.921875,
+     "peak_private_mb": 2.53515625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1
+    }
+   ]
+  }
+ },
+ "100k words, -t 40 (default)": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/bench/FUZZ",
+   "-w",
+   "wl/100k.txt",
+   "-mc",
+   "all",
+   "-fc",
+   "404"
+  ],
+  "expected_requests": 100000,
+  "go": {
+   "wall_s": 23.315448800000013,
+   "wall_min_s": 22.436226900001202,
+   "wall_max_s": 26.695314500000677,
+   "cpu_s": 15.640625,
+   "peak_ws_mb": 38.14453125,
+   "peak_private_mb": 76.5703125,
+   "server_requests": 100000,
+   "req_per_s": 4289.001719752439,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 26.695314500000677,
+     "cpu": 15.640625,
+     "user": 8.734375,
+     "kernel": 6.90625,
+     "peak_ws_mb": 38.078125,
+     "peak_private_mb": 76.90625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.315448800000013,
+     "cpu": 20.40625,
+     "user": 12.640625,
+     "kernel": 7.765625,
+     "peak_ws_mb": 38.84765625,
+     "peak_private_mb": 77.5859375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 22.790954600000987,
+     "cpu": 18.625,
+     "user": 10.453125,
+     "kernel": 8.171875,
+     "peak_ws_mb": 38.8671875,
+     "peak_private_mb": 76.5703125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.43173729999944,
+     "cpu": 14.59375,
+     "user": 8.28125,
+     "kernel": 6.3125,
+     "peak_ws_mb": 38.14453125,
+     "peak_private_mb": 75.90234375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 22.436226900001202,
+     "cpu": 15.34375,
+     "user": 9.25,
+     "kernel": 6.09375,
+     "peak_ws_mb": 37.296875,
+     "peak_private_mb": 75.52734375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 2.625700799999322,
+   "wall_min_s": 2.5079273999999714,
+   "wall_max_s": 2.6861211999985244,
+   "cpu_s": 35.46875,
+   "peak_ws_mb": 52.22265625,
+   "peak_private_mb": 91.79296875,
+   "server_requests": 100000,
+   "req_per_s": 38085.070469577426,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.535679800001162,
+     "cpu": 35.53125,
+     "user": 22.921875,
+     "kernel": 12.609375,
+     "peak_ws_mb": 50.69921875,
+     "peak_private_mb": 89.79296875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.625700799999322,
+     "cpu": 32.40625,
+     "user": 21.34375,
+     "kernel": 11.0625,
+     "peak_ws_mb": 50.984375,
+     "peak_private_mb": 90.0,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.6861211999985244,
+     "cpu": 35.25,
+     "user": 23.640625,
+     "kernel": 11.609375,
+     "peak_ws_mb": 52.77734375,
+     "peak_private_mb": 92.3671875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.5079273999999714,
+     "cpu": 35.6875,
+     "user": 22.734375,
+     "kernel": 12.953125,
+     "peak_ws_mb": 52.22265625,
+     "peak_private_mb": 91.79296875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.6540048999995633,
+     "cpu": 35.46875,
+     "user": 23.75,
+     "kernel": 11.71875,
+     "peak_ws_mb": 53.890625,
+     "peak_private_mb": 93.3203125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 3.1299496999999974,
+   "wall_min_s": 2.5617560999999114,
+   "wall_max_s": 3.19696440000007,
+   "cpu_s": 17.34375,
+   "peak_ws_mb": 19.703125,
+   "peak_private_mb": 14.42578125,
+   "server_requests": 100000,
+   "req_per_s": 31949.3952251054,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 3.1299496999999974,
+     "cpu": 18.359375,
+     "user": 8.765625,
+     "kernel": 9.59375,
+     "peak_ws_mb": 19.703125,
+     "peak_private_mb": 14.29296875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.566161699998702,
+     "cpu": 14.890625,
+     "user": 6.890625,
+     "kernel": 8.0,
+     "peak_ws_mb": 19.59765625,
+     "peak_private_mb": 14.42578125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 3.19696440000007,
+     "cpu": 17.34375,
+     "user": 7.84375,
+     "kernel": 9.5,
+     "peak_ws_mb": 19.37890625,
+     "peak_private_mb": 14.0546875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.5617560999999114,
+     "cpu": 14.5,
+     "user": 6.734375,
+     "kernel": 7.765625,
+     "peak_ws_mb": 20.4609375,
+     "peak_private_mb": 15.734375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 3.178796300000613,
+     "cpu": 19.609375,
+     "user": 9.34375,
+     "kernel": 10.265625,
+     "peak_ws_mb": 19.8203125,
+     "peak_private_mb": 14.60546875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  }
+ },
+ "100k words, -t 100": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/bench/FUZZ",
+   "-w",
+   "wl/100k.txt",
+   "-t",
+   "100",
+   "-mc",
+   "all",
+   "-fc",
+   "404"
+  ],
+  "expected_requests": 100000,
+  "go": {
+   "wall_s": 22.92950009999913,
+   "wall_min_s": 22.681214199999886,
+   "wall_max_s": 23.926790899999105,
+   "cpu_s": 16.359375,
+   "peak_ws_mb": 38.46484375,
+   "peak_private_mb": 76.3984375,
+   "server_requests": 100000,
+   "req_per_s": 4361.194075923347,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 23.184209099999862,
+     "cpu": 16.296875,
+     "user": 9.234375,
+     "kernel": 7.0625,
+     "peak_ws_mb": 37.95703125,
+     "peak_private_mb": 75.58984375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 22.92950009999913,
+     "cpu": 16.921875,
+     "user": 10.0,
+     "kernel": 6.921875,
+     "peak_ws_mb": 38.984375,
+     "peak_private_mb": 76.7109375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.926790899999105,
+     "cpu": 16.78125,
+     "user": 9.546875,
+     "kernel": 7.234375,
+     "peak_ws_mb": 38.46484375,
+     "peak_private_mb": 76.3984375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 22.681214199999886,
+     "cpu": 15.609375,
+     "user": 8.59375,
+     "kernel": 7.015625,
+     "peak_ws_mb": 39.1953125,
+     "peak_private_mb": 76.80859375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 22.806088600000294,
+     "cpu": 16.359375,
+     "user": 9.59375,
+     "kernel": 6.765625,
+     "peak_ws_mb": 38.05078125,
+     "peak_private_mb": 74.92578125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 2.4108840999997483,
+   "wall_min_s": 2.378032399999938,
+   "wall_max_s": 2.570354400000724,
+   "cpu_s": 34.515625,
+   "peak_ws_mb": 59.6953125,
+   "peak_private_mb": 99.34375,
+   "server_requests": 100000,
+   "req_per_s": 41478.55967029292,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.4108840999997483,
+     "cpu": 33.34375,
+     "user": 22.5625,
+     "kernel": 10.78125,
+     "peak_ws_mb": 60.81640625,
+     "peak_private_mb": 100.4609375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.378032399999938,
+     "cpu": 32.109375,
+     "user": 20.859375,
+     "kernel": 11.25,
+     "peak_ws_mb": 57.1015625,
+     "peak_private_mb": 95.703125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.570354400000724,
+     "cpu": 35.40625,
+     "user": 23.640625,
+     "kernel": 11.765625,
+     "peak_ws_mb": 60.73828125,
+     "peak_private_mb": 99.88671875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.390872900001341,
+     "cpu": 35.390625,
+     "user": 23.21875,
+     "kernel": 12.171875,
+     "peak_ws_mb": 59.6953125,
+     "peak_private_mb": 99.34375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.4177304999993794,
+     "cpu": 34.515625,
+     "user": 22.921875,
+     "kernel": 11.59375,
+     "peak_ws_mb": 56.140625,
+     "peak_private_mb": 95.609375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 2.3539254999996047,
+   "wall_min_s": 2.228203399999984,
+   "wall_max_s": 2.370485199999166,
+   "cpu_s": 19.96875,
+   "peak_ws_mb": 24.62109375,
+   "peak_private_mb": 20.8125,
+   "server_requests": 100000,
+   "req_per_s": 42482.22809091316,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.3541549000001396,
+     "cpu": 19.96875,
+     "user": 9.21875,
+     "kernel": 10.75,
+     "peak_ws_mb": 24.78125,
+     "peak_private_mb": 21.05078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.310717799999111,
+     "cpu": 19.390625,
+     "user": 9.3125,
+     "kernel": 10.078125,
+     "peak_ws_mb": 24.140625,
+     "peak_private_mb": 20.18359375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.370485199999166,
+     "cpu": 20.375,
+     "user": 9.734375,
+     "kernel": 10.640625,
+     "peak_ws_mb": 24.65234375,
+     "peak_private_mb": 20.8125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.3539254999996047,
+     "cpu": 22.5,
+     "user": 11.046875,
+     "kernel": 11.453125,
+     "peak_ws_mb": 23.65625,
+     "peak_private_mb": 19.734375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.228203399999984,
+     "cpu": 18.84375,
+     "user": 9.234375,
+     "kernel": 9.609375,
+     "peak_ws_mb": 24.62109375,
+     "peak_private_mb": 20.97265625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  }
+ },
+ "100k words, -t 200": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/bench/FUZZ",
+   "-w",
+   "wl/100k.txt",
+   "-t",
+   "200",
+   "-mc",
+   "all",
+   "-fc",
+   "404"
+  ],
+  "expected_requests": 100000,
+  "go": {
+   "wall_s": 23.183755800000654,
+   "wall_min_s": 23.0291629000003,
+   "wall_max_s": 23.77896679999867,
+   "cpu_s": 17.421875,
+   "peak_ws_mb": 38.41796875,
+   "peak_private_mb": 75.5390625,
+   "server_requests": 100000,
+   "req_per_s": 4313.3649639286305,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 23.77896679999867,
+     "cpu": 18.34375,
+     "user": 10.828125,
+     "kernel": 7.515625,
+     "peak_ws_mb": 38.41796875,
+     "peak_private_mb": 75.5390625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.0291629000003,
+     "cpu": 17.421875,
+     "user": 10.78125,
+     "kernel": 6.640625,
+     "peak_ws_mb": 37.90625,
+     "peak_private_mb": 74.83203125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.22679059999973,
+     "cpu": 14.234375,
+     "user": 8.09375,
+     "kernel": 6.140625,
+     "peak_ws_mb": 38.9921875,
+     "peak_private_mb": 78.296875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.183755800000654,
+     "cpu": 15.359375,
+     "user": 8.734375,
+     "kernel": 6.625,
+     "peak_ws_mb": 38.4140625,
+     "peak_private_mb": 75.3671875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.17073960000016,
+     "cpu": 18.453125,
+     "user": 10.953125,
+     "kernel": 7.5,
+     "peak_ws_mb": 39.484375,
+     "peak_private_mb": 77.34375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 2.472173299998758,
+   "wall_min_s": 2.3331159000008483,
+   "wall_max_s": 2.5048148999994737,
+   "cpu_s": 34.0,
+   "peak_ws_mb": 65.41015625,
+   "peak_private_mb": 105.09765625,
+   "server_requests": 100000,
+   "req_per_s": 40450.23866249597,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.471787200000108,
+     "cpu": 33.578125,
+     "user": 21.359375,
+     "kernel": 12.21875,
+     "peak_ws_mb": 65.41015625,
+     "peak_private_mb": 105.09765625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.3331159000008483,
+     "cpu": 33.59375,
+     "user": 21.203125,
+     "kernel": 12.390625,
+     "peak_ws_mb": 65.6640625,
+     "peak_private_mb": 105.59765625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.4767154999990453,
+     "cpu": 34.0,
+     "user": 21.921875,
+     "kernel": 12.078125,
+     "peak_ws_mb": 59.39453125,
+     "peak_private_mb": 99.02734375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.472173299998758,
+     "cpu": 35.5,
+     "user": 22.453125,
+     "kernel": 13.046875,
+     "peak_ws_mb": 67.01953125,
+     "peak_private_mb": 107.48828125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.5048148999994737,
+     "cpu": 35.265625,
+     "user": 22.765625,
+     "kernel": 12.5,
+     "peak_ws_mb": 62.28515625,
+     "peak_private_mb": 102.46484375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 2.402734400000554,
+   "wall_min_s": 2.3539545999992697,
+   "wall_max_s": 2.6620512999998027,
+   "cpu_s": 19.09375,
+   "peak_ws_mb": 29.3203125,
+   "peak_private_mb": 26.52734375,
+   "server_requests": 100000,
+   "req_per_s": 41619.2484695674,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.3539545999992697,
+     "cpu": 18.0,
+     "user": 8.515625,
+     "kernel": 9.484375,
+     "peak_ws_mb": 28.77734375,
+     "peak_private_mb": 25.39453125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.6620512999998027,
+     "cpu": 19.09375,
+     "user": 8.046875,
+     "kernel": 11.046875,
+     "peak_ws_mb": 29.3203125,
+     "peak_private_mb": 26.52734375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.402734400000554,
+     "cpu": 19.625,
+     "user": 9.03125,
+     "kernel": 10.59375,
+     "peak_ws_mb": 29.828125,
+     "peak_private_mb": 27.421875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.461580600000161,
+     "cpu": 19.0625,
+     "user": 8.609375,
+     "kernel": 10.453125,
+     "peak_ws_mb": 28.4453125,
+     "peak_private_mb": 25.00390625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.3980551000004198,
+     "cpu": 20.75,
+     "user": 9.65625,
+     "kernel": 11.09375,
+     "peak_ws_mb": 29.73828125,
+     "peak_private_mb": 26.984375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  }
+ },
+ "100k + regex matcher & filters": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/bench/FUZZ",
+   "-w",
+   "wl/100k.txt",
+   "-t",
+   "100",
+   "-mc",
+   "all",
+   "-mr",
+   "[a-z]{4} [a-z]",
+   "-fs",
+   "9",
+   "-fw",
+   "1-3"
+  ],
+  "expected_requests": 100000,
+  "go": {
+   "wall_s": 22.95896840000023,
+   "wall_min_s": 22.412699700000303,
+   "wall_max_s": 23.91920879999998,
+   "cpu_s": 19.375,
+   "peak_ws_mb": 36.90625,
+   "peak_private_mb": 75.26953125,
+   "server_requests": 100000,
+   "req_per_s": 4355.5963951759695,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 22.412699700000303,
+     "cpu": 17.859375,
+     "user": 10.515625,
+     "kernel": 7.34375,
+     "peak_ws_mb": 38.08203125,
+     "peak_private_mb": 77.04296875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 22.941653199999564,
+     "cpu": 20.53125,
+     "user": 12.65625,
+     "kernel": 7.875,
+     "peak_ws_mb": 36.90625,
+     "peak_private_mb": 75.26953125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.567326700000194,
+     "cpu": 19.375,
+     "user": 11.984375,
+     "kernel": 7.390625,
+     "peak_ws_mb": 37.90234375,
+     "peak_private_mb": 76.85546875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.91920879999998,
+     "cpu": 21.015625,
+     "user": 13.734375,
+     "kernel": 7.28125,
+     "peak_ws_mb": 36.51171875,
+     "peak_private_mb": 74.375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 22.95896840000023,
+     "cpu": 16.375,
+     "user": 10.609375,
+     "kernel": 5.765625,
+     "peak_ws_mb": 35.9765625,
+     "peak_private_mb": 73.92578125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 2.805911199999173,
+   "wall_min_s": 2.779297900000529,
+   "wall_max_s": 2.9049825000001874,
+   "cpu_s": 41.796875,
+   "peak_ws_mb": 65.4140625,
+   "peak_private_mb": 105.0703125,
+   "server_requests": 100000,
+   "req_per_s": 35639.04659564047,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.779297900000529,
+     "cpu": 42.046875,
+     "user": 28.421875,
+     "kernel": 13.625,
+     "peak_ws_mb": 63.38671875,
+     "peak_private_mb": 103.0546875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.7818373999998585,
+     "cpu": 43.015625,
+     "user": 29.75,
+     "kernel": 13.265625,
+     "peak_ws_mb": 65.4140625,
+     "peak_private_mb": 105.0703125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.9049825000001874,
+     "cpu": 41.796875,
+     "user": 30.15625,
+     "kernel": 11.640625,
+     "peak_ws_mb": 63.23046875,
+     "peak_private_mb": 102.76953125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.810099700000137,
+     "cpu": 41.09375,
+     "user": 28.125,
+     "kernel": 12.96875,
+     "peak_ws_mb": 66.0546875,
+     "peak_private_mb": 105.27734375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.805911199999173,
+     "cpu": 38.953125,
+     "user": 27.375,
+     "kernel": 11.578125,
+     "peak_ws_mb": 66.19921875,
+     "peak_private_mb": 105.72265625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 2.3250496000000567,
+   "wall_min_s": 2.251756599998771,
+   "wall_max_s": 2.346336800001154,
+   "cpu_s": 20.546875,
+   "peak_ws_mb": 22.109375,
+   "peak_private_mb": 17.65234375,
+   "server_requests": 100000,
+   "req_per_s": 43009.835145021236,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.346336800001154,
+     "cpu": 22.046875,
+     "user": 10.046875,
+     "kernel": 12.0,
+     "peak_ws_mb": 22.109375,
+     "peak_private_mb": 17.74609375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.251756599998771,
+     "cpu": 18.140625,
+     "user": 7.9375,
+     "kernel": 10.203125,
+     "peak_ws_mb": 22.53515625,
+     "peak_private_mb": 18.63671875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.335817199998928,
+     "cpu": 21.796875,
+     "user": 10.609375,
+     "kernel": 11.1875,
+     "peak_ws_mb": 21.79296875,
+     "peak_private_mb": 17.13671875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.3250496000000567,
+     "cpu": 20.546875,
+     "user": 9.484375,
+     "kernel": 11.0625,
+     "peak_ws_mb": 21.6328125,
+     "peak_private_mb": 16.75,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.2610325000005105,
+     "cpu": 18.265625,
+     "user": 8.5,
+     "kernel": 9.765625,
+     "peak_ws_mb": 22.609375,
+     "peak_private_mb": 17.65234375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  }
+ },
+ "100k + autocalibration": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/bench/FUZZ",
+   "-w",
+   "wl/100k.txt",
+   "-t",
+   "100",
+   "-mc",
+   "all",
+   "-ac"
+  ],
+  "expected_requests": null,
+  "go": {
+   "wall_s": 23.047245799998564,
+   "wall_min_s": 22.885829200000444,
+   "wall_max_s": 23.65683369999897,
+   "cpu_s": 16.765625,
+   "peak_ws_mb": 35.984375,
+   "peak_private_mb": 73.328125,
+   "server_requests": 100006,
+   "req_per_s": 4339.173577087733,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 23.530128200000036,
+     "cpu": 16.765625,
+     "user": 9.421875,
+     "kernel": 7.34375,
+     "peak_ws_mb": 35.984375,
+     "peak_private_mb": 73.328125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 22.885829200000444,
+     "cpu": 15.34375,
+     "user": 8.5,
+     "kernel": 6.84375,
+     "peak_ws_mb": 35.7890625,
+     "peak_private_mb": 72.109375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 23.047245799998564,
+     "cpu": 14.921875,
+     "user": 8.734375,
+     "kernel": 6.1875,
+     "peak_ws_mb": 35.78125,
+     "peak_private_mb": 73.2109375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 23.65683369999897,
+     "cpu": 17.734375,
+     "user": 10.4375,
+     "kernel": 7.296875,
+     "peak_ws_mb": 36.54296875,
+     "peak_private_mb": 74.83984375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 22.942030199999863,
+     "cpu": 17.3125,
+     "user": 10.203125,
+     "kernel": 7.109375,
+     "peak_ws_mb": 37.64453125,
+     "peak_private_mb": 76.28125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 2.5267304999997577,
+   "wall_min_s": 2.4052250999993703,
+   "wall_max_s": 2.549737200000891,
+   "cpu_s": 34.703125,
+   "peak_ws_mb": 60.8125,
+   "peak_private_mb": 100.41796875,
+   "server_requests": 100006,
+   "req_per_s": 39579.2111584554,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.5310001999987435,
+     "cpu": 36.1875,
+     "user": 24.09375,
+     "kernel": 12.09375,
+     "peak_ws_mb": 62.40234375,
+     "peak_private_mb": 101.86328125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 2.4204332000008435,
+     "cpu": 32.6875,
+     "user": 21.21875,
+     "kernel": 11.46875,
+     "peak_ws_mb": 58.984375,
+     "peak_private_mb": 98.0859375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 2.5267304999997577,
+     "cpu": 34.703125,
+     "user": 22.75,
+     "kernel": 11.953125,
+     "peak_ws_mb": 60.8125,
+     "peak_private_mb": 100.41796875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 2.4052250999993703,
+     "cpu": 34.125,
+     "user": 22.1875,
+     "kernel": 11.9375,
+     "peak_ws_mb": 61.640625,
+     "peak_private_mb": 100.4375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 2.549737200000891,
+     "cpu": 37.0625,
+     "user": 24.390625,
+     "kernel": 12.671875,
+     "peak_ws_mb": 54.94140625,
+     "peak_private_mb": 94.42578125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 2.3566790000004403,
+   "wall_min_s": 2.2432585999995354,
+   "wall_max_s": 2.400622999999541,
+   "cpu_s": 19.5,
+   "peak_ws_mb": 22.84375,
+   "peak_private_mb": 18.38671875,
+   "server_requests": 100006,
+   "req_per_s": 42435.138599691054,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.400622999999541,
+     "cpu": 19.296875,
+     "user": 9.359375,
+     "kernel": 9.9375,
+     "peak_ws_mb": 22.84375,
+     "peak_private_mb": 18.38671875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 2.3686190000007628,
+     "cpu": 17.8125,
+     "user": 8.90625,
+     "kernel": 8.90625,
+     "peak_ws_mb": 24.2890625,
+     "peak_private_mb": 20.91796875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 2.3566790000004403,
+     "cpu": 21.859375,
+     "user": 10.921875,
+     "kernel": 10.9375,
+     "peak_ws_mb": 22.77734375,
+     "peak_private_mb": 17.69921875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 2.2432585999995354,
+     "cpu": 20.6875,
+     "user": 9.203125,
+     "kernel": 11.484375,
+     "peak_ws_mb": 22.67578125,
+     "peak_private_mb": 18.19921875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    },
+    {
+     "wall": 2.3389459000009083,
+     "cpu": 19.5,
+     "user": 9.171875,
+     "kernel": 10.328125,
+     "peak_ws_mb": 24.66015625,
+     "peak_private_mb": 20.7734375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100006
+    }
+   ]
+  }
+ },
+ "clusterbomb 1000x100": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/bench/A-B",
+   "-w",
+   "wl/1k.txt:A",
+   "-w",
+   "wl/100.txt:B",
+   "-t",
+   "100",
+   "-mc",
+   "all",
+   "-fc",
+   "404"
+  ],
+  "expected_requests": 100000,
+  "go": {
+   "wall_s": 23.148037700000714,
+   "wall_min_s": 22.482063700001163,
+   "wall_max_s": 25.26614349999909,
+   "cpu_s": 18.96875,
+   "peak_ws_mb": 29.84375,
+   "peak_private_mb": 67.4140625,
+   "server_requests": 100000,
+   "req_per_s": 4320.020612373416,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 22.482063700001163,
+     "cpu": 21.921875,
+     "user": 12.765625,
+     "kernel": 9.15625,
+     "peak_ws_mb": 29.421875,
+     "peak_private_mb": 66.078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 22.606292599999506,
+     "cpu": 18.96875,
+     "user": 11.28125,
+     "kernel": 7.6875,
+     "peak_ws_mb": 30.90234375,
+     "peak_private_mb": 67.91796875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.370769900000596,
+     "cpu": 18.390625,
+     "user": 11.28125,
+     "kernel": 7.109375,
+     "peak_ws_mb": 29.84375,
+     "peak_private_mb": 66.94921875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 23.148037700000714,
+     "cpu": 19.34375,
+     "user": 11.0,
+     "kernel": 8.34375,
+     "peak_ws_mb": 30.87890625,
+     "peak_private_mb": 69.30078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 25.26614349999909,
+     "cpu": 16.015625,
+     "user": 9.625,
+     "kernel": 6.390625,
+     "peak_ws_mb": 29.69140625,
+     "peak_private_mb": 67.4140625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 2.8601168999994115,
+   "wall_min_s": 2.7564176000014413,
+   "wall_max_s": 3.0247211000005336,
+   "cpu_s": 38.265625,
+   "peak_ws_mb": 51.7265625,
+   "peak_private_mb": 91.44140625,
+   "server_requests": 100000,
+   "req_per_s": 34963.6058582153,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 3.0247211000005336,
+     "cpu": 38.5,
+     "user": 26.125,
+     "kernel": 12.375,
+     "peak_ws_mb": 51.7265625,
+     "peak_private_mb": 91.44140625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.8601168999994115,
+     "cpu": 37.84375,
+     "user": 25.703125,
+     "kernel": 12.140625,
+     "peak_ws_mb": 47.34375,
+     "peak_private_mb": 86.8125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.86090619999959,
+     "cpu": 41.90625,
+     "user": 28.421875,
+     "kernel": 13.484375,
+     "peak_ws_mb": 52.29296875,
+     "peak_private_mb": 92.0234375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.7564176000014413,
+     "cpu": 35.546875,
+     "user": 23.609375,
+     "kernel": 11.9375,
+     "peak_ws_mb": 57.19140625,
+     "peak_private_mb": 96.74609375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.768721000000369,
+     "cpu": 38.265625,
+     "user": 25.234375,
+     "kernel": 13.03125,
+     "peak_ws_mb": 51.6796875,
+     "peak_private_mb": 91.078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 2.312902399999075,
+   "wall_min_s": 2.2610076000000845,
+   "wall_max_s": 2.3569790000001376,
+   "cpu_s": 18.984375,
+   "peak_ws_mb": 23.28515625,
+   "peak_private_mb": 18.97265625,
+   "server_requests": 100000,
+   "req_per_s": 43235.719760609005,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 2.2610076000000845,
+     "cpu": 18.65625,
+     "user": 8.640625,
+     "kernel": 10.015625,
+     "peak_ws_mb": 23.76953125,
+     "peak_private_mb": 20.171875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.3569790000001376,
+     "cpu": 17.609375,
+     "user": 8.46875,
+     "kernel": 9.140625,
+     "peak_ws_mb": 24.15625,
+     "peak_private_mb": 20.28125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.3213009999999485,
+     "cpu": 18.984375,
+     "user": 9.0,
+     "kernel": 9.984375,
+     "peak_ws_mb": 23.1953125,
+     "peak_private_mb": 18.7578125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.312902399999075,
+     "cpu": 21.984375,
+     "user": 10.453125,
+     "kernel": 11.53125,
+     "peak_ws_mb": 23.28515625,
+     "peak_private_mb": 18.97265625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    },
+    {
+     "wall": 2.276607099998728,
+     "cpu": 20.328125,
+     "user": 9.625,
+     "kernel": 10.703125,
+     "peak_ws_mb": 22.88671875,
+     "peak_private_mb": 18.48046875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 100000
+    }
+   ]
+  }
+ },
+ "50k gzip-encoded responses": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/gzip/FUZZ",
+   "-w",
+   "wl/50k.txt",
+   "-t",
+   "100",
+   "-mc",
+   "all",
+   "-fc",
+   "404"
+  ],
+  "expected_requests": 50000,
+  "go": {
+   "wall_s": 15.64540759999909,
+   "wall_min_s": 15.12893350000013,
+   "wall_max_s": 18.42618760000005,
+   "cpu_s": 15.59375,
+   "peak_ws_mb": 34.32421875,
+   "peak_private_mb": 71.953125,
+   "server_requests": 50000,
+   "req_per_s": 3195.825975157267,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 15.12893350000013,
+     "cpu": 14.0625,
+     "user": 9.875,
+     "kernel": 4.1875,
+     "peak_ws_mb": 33.96484375,
+     "peak_private_mb": 71.953125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 18.42618760000005,
+     "cpu": 17.734375,
+     "user": 12.5,
+     "kernel": 5.234375,
+     "peak_ws_mb": 35.32421875,
+     "peak_private_mb": 73.7265625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 17.291193600000042,
+     "cpu": 15.59375,
+     "user": 11.09375,
+     "kernel": 4.5,
+     "peak_ws_mb": 34.84375,
+     "peak_private_mb": 72.140625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 15.64540759999909,
+     "cpu": 13.796875,
+     "user": 9.625,
+     "kernel": 4.171875,
+     "peak_ws_mb": 33.171875,
+     "peak_private_mb": 70.5390625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 15.521851000001334,
+     "cpu": 15.84375,
+     "user": 11.40625,
+     "kernel": 4.4375,
+     "peak_ws_mb": 34.32421875,
+     "peak_private_mb": 71.77734375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 5.783740099999704,
+   "wall_min_s": 5.776407899998958,
+   "wall_max_s": 5.8988258999997925,
+   "cpu_s": 24.09375,
+   "peak_ws_mb": 44.0625,
+   "peak_private_mb": 83.4765625,
+   "server_requests": 50000,
+   "req_per_s": 8644.925106507217,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 5.776407899998958,
+     "cpu": 25.96875,
+     "user": 16.984375,
+     "kernel": 8.984375,
+     "peak_ws_mb": 44.79296875,
+     "peak_private_mb": 84.05859375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 5.781581199998982,
+     "cpu": 25.15625,
+     "user": 16.71875,
+     "kernel": 8.4375,
+     "peak_ws_mb": 44.0625,
+     "peak_private_mb": 83.4765625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 5.8988258999997925,
+     "cpu": 24.09375,
+     "user": 16.578125,
+     "kernel": 7.515625,
+     "peak_ws_mb": 44.94140625,
+     "peak_private_mb": 84.58984375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 5.789308500001425,
+     "cpu": 21.921875,
+     "user": 15.625,
+     "kernel": 6.296875,
+     "peak_ws_mb": 43.91015625,
+     "peak_private_mb": 83.09375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 5.783740099999704,
+     "cpu": 23.0,
+     "user": 15.5,
+     "kernel": 7.5,
+     "peak_ws_mb": 43.4921875,
+     "peak_private_mb": 82.90234375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 5.847958500000459,
+   "wall_min_s": 5.5187941000003775,
+   "wall_max_s": 7.742028700000446,
+   "cpu_s": 16.59375,
+   "peak_ws_mb": 23.16796875,
+   "peak_private_mb": 17.62109375,
+   "server_requests": 50000,
+   "req_per_s": 8549.992275081308,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 5.826652899999317,
+     "cpu": 16.1875,
+     "user": 9.5,
+     "kernel": 6.6875,
+     "peak_ws_mb": 23.49609375,
+     "peak_private_mb": 18.37890625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 5.890615799999068,
+     "cpu": 18.171875,
+     "user": 10.203125,
+     "kernel": 7.96875,
+     "peak_ws_mb": 23.2890625,
+     "peak_private_mb": 18.39453125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 5.5187941000003775,
+     "cpu": 15.6875,
+     "user": 8.984375,
+     "kernel": 6.703125,
+     "peak_ws_mb": 22.88671875,
+     "peak_private_mb": 17.35546875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 7.742028700000446,
+     "cpu": 16.59375,
+     "user": 9.25,
+     "kernel": 7.34375,
+     "peak_ws_mb": 23.16796875,
+     "peak_private_mb": 17.62109375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    },
+    {
+     "wall": 5.847958500000459,
+     "cpu": 18.875,
+     "user": 11.296875,
+     "kernel": 7.578125,
+     "peak_ws_mb": 22.93359375,
+     "peak_private_mb": 17.3046875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 50000
+    }
+   ]
+  }
+ },
+ "20k @ 20ms server latency, -t 100": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/slow/20/FUZZ",
+   "-w",
+   "wl/20k.txt",
+   "-t",
+   "100",
+   "-mc",
+   "all",
+   "-fc",
+   "404"
+  ],
+  "expected_requests": 20000,
+  "go": {
+   "wall_s": 9.491350299998885,
+   "wall_min_s": 9.132736300000033,
+   "wall_max_s": 10.052444200000537,
+   "cpu_s": 3.140625,
+   "peak_ws_mb": 28.9765625,
+   "peak_private_mb": 66.38671875,
+   "server_requests": 20000,
+   "req_per_s": 2107.181735774977,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 9.491350299998885,
+     "cpu": 3.4375,
+     "user": 2.34375,
+     "kernel": 1.09375,
+     "peak_ws_mb": 28.69140625,
+     "peak_private_mb": 65.53515625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 10.052444200000537,
+     "cpu": 3.671875,
+     "user": 2.21875,
+     "kernel": 1.453125,
+     "peak_ws_mb": 29.39453125,
+     "peak_private_mb": 67.359375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 9.275035900000148,
+     "cpu": 3.140625,
+     "user": 2.28125,
+     "kernel": 0.859375,
+     "peak_ws_mb": 29.08203125,
+     "peak_private_mb": 67.1953125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 9.523615599999175,
+     "cpu": 3.109375,
+     "user": 2.0625,
+     "kernel": 1.046875,
+     "peak_ws_mb": 28.9765625,
+     "peak_private_mb": 66.38671875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 9.132736300000033,
+     "cpu": 2.625,
+     "user": 1.671875,
+     "kernel": 0.953125,
+     "peak_ws_mb": 28.8671875,
+     "peak_private_mb": 64.83203125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 4.403654300000198,
+   "wall_min_s": 4.373283799999626,
+   "wall_max_s": 4.515512399999352,
+   "cpu_s": 11.828125,
+   "peak_ws_mb": 35.23828125,
+   "peak_private_mb": 74.5625,
+   "server_requests": 20000,
+   "req_per_s": 4541.682574855864,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 4.373283799999626,
+     "cpu": 13.21875,
+     "user": 8.609375,
+     "kernel": 4.609375,
+     "peak_ws_mb": 35.4921875,
+     "peak_private_mb": 75.0,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 4.41085270000076,
+     "cpu": 11.828125,
+     "user": 7.71875,
+     "kernel": 4.109375,
+     "peak_ws_mb": 35.23828125,
+     "peak_private_mb": 74.09765625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 4.403654300000198,
+     "cpu": 11.0,
+     "user": 7.25,
+     "kernel": 3.75,
+     "peak_ws_mb": 34.5234375,
+     "peak_private_mb": 73.23828125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 4.515512399999352,
+     "cpu": 13.796875,
+     "user": 8.40625,
+     "kernel": 5.390625,
+     "peak_ws_mb": 34.95703125,
+     "peak_private_mb": 74.85546875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 4.376413400001184,
+     "cpu": 10.25,
+     "user": 6.046875,
+     "kernel": 4.203125,
+     "peak_ws_mb": 35.2578125,
+     "peak_private_mb": 74.5625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 4.25114080000094,
+   "wall_min_s": 4.246022700001049,
+   "wall_max_s": 4.273924099999931,
+   "cpu_s": 5.921875,
+   "peak_ws_mb": 19.13671875,
+   "peak_private_mb": 14.1953125,
+   "server_requests": 20000,
+   "req_per_s": 4704.619522363404,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 4.249470700000529,
+     "cpu": 4.546875,
+     "user": 1.890625,
+     "kernel": 2.65625,
+     "peak_ws_mb": 19.96484375,
+     "peak_private_mb": 15.7421875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 4.246022700001049,
+     "cpu": 5.921875,
+     "user": 2.859375,
+     "kernel": 3.0625,
+     "peak_ws_mb": 18.91015625,
+     "peak_private_mb": 14.0234375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 4.268749700000626,
+     "cpu": 5.140625,
+     "user": 2.3125,
+     "kernel": 2.828125,
+     "peak_ws_mb": 18.64453125,
+     "peak_private_mb": 13.44140625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 4.25114080000094,
+     "cpu": 6.109375,
+     "user": 2.796875,
+     "kernel": 3.3125,
+     "peak_ws_mb": 19.13671875,
+     "peak_private_mb": 14.1953125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    },
+    {
+     "wall": 4.273924099999931,
+     "cpu": 6.640625,
+     "user": 2.640625,
+     "kernel": 4.0,
+     "peak_ws_mb": 19.21875,
+     "peak_private_mb": 14.28515625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 20000
+    }
+   ]
+  }
+ },
+ "2k x 1 MiB bodies, -t 50": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/big/FUZZ",
+   "-w",
+   "wl/2k.txt",
+   "-t",
+   "50",
+   "-mc",
+   "all"
+  ],
+  "expected_requests": 2000,
+  "go": {
+   "wall_s": 1.7196493999999802,
+   "wall_min_s": 1.6110064000004058,
+   "wall_max_s": 1.8978205999992497,
+   "cpu_s": 10.234375,
+   "peak_ws_mb": 92.73828125,
+   "peak_private_mb": 133.0390625,
+   "server_requests": 2000,
+   "req_per_s": 1163.0277660085962,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 1.8978205999992497,
+     "cpu": 10.0625,
+     "user": 5.921875,
+     "kernel": 4.140625,
+     "peak_ws_mb": 98.82421875,
+     "peak_private_mb": 139.25390625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.7281856000008702,
+     "cpu": 10.234375,
+     "user": 6.625,
+     "kernel": 3.609375,
+     "peak_ws_mb": 92.73828125,
+     "peak_private_mb": 133.0390625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.7196493999999802,
+     "cpu": 10.5625,
+     "user": 6.453125,
+     "kernel": 4.109375,
+     "peak_ws_mb": 84.40625,
+     "peak_private_mb": 124.015625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.7189053000001877,
+     "cpu": 11.515625,
+     "user": 7.125,
+     "kernel": 4.390625,
+     "peak_ws_mb": 89.94921875,
+     "peak_private_mb": 130.80859375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.6110064000004058,
+     "cpu": 9.453125,
+     "user": 5.734375,
+     "kernel": 3.71875,
+     "peak_ws_mb": 109.1875,
+     "peak_private_mb": 149.203125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 1.1024242000003142,
+   "wall_min_s": 0.9834310000005644,
+   "wall_max_s": 1.1284909000005428,
+   "cpu_s": 12.078125,
+   "peak_ws_mb": 125.7734375,
+   "peak_private_mb": 166.1171875,
+   "server_requests": 2000,
+   "req_per_s": 1814.1836871863209,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 1.1284909000005428,
+     "cpu": 13.15625,
+     "user": 6.953125,
+     "kernel": 6.203125,
+     "peak_ws_mb": 139.7265625,
+     "peak_private_mb": 180.46875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.1024242000003142,
+     "cpu": 13.265625,
+     "user": 7.390625,
+     "kernel": 5.875,
+     "peak_ws_mb": 125.09375,
+     "peak_private_mb": 166.015625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.124595399998725,
+     "cpu": 12.078125,
+     "user": 7.1875,
+     "kernel": 4.890625,
+     "peak_ws_mb": 127.89453125,
+     "peak_private_mb": 168.34765625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 0.9834310000005644,
+     "cpu": 10.984375,
+     "user": 5.875,
+     "kernel": 5.109375,
+     "peak_ws_mb": 125.7734375,
+     "peak_private_mb": 166.1171875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 0.9979245999984414,
+     "cpu": 10.078125,
+     "user": 5.4375,
+     "kernel": 4.640625,
+     "peak_ws_mb": 118.57421875,
+     "peak_private_mb": 158.55078125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 1.093426700001146,
+   "wall_min_s": 1.0635341000015615,
+   "wall_max_s": 1.3356246999992436,
+   "cpu_s": 7.28125,
+   "peak_ws_mb": 94.578125,
+   "peak_private_mb": 103.83203125,
+   "server_requests": 2000,
+   "req_per_s": 1829.1120932001238,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 5,
+   "raw": [
+    {
+     "wall": 1.0716046999987157,
+     "cpu": 7.28125,
+     "user": 2.703125,
+     "kernel": 4.578125,
+     "peak_ws_mb": 97.390625,
+     "peak_private_mb": 105.5,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.3143491999999242,
+     "cpu": 8.8125,
+     "user": 3.640625,
+     "kernel": 5.171875,
+     "peak_ws_mb": 97.09375,
+     "peak_private_mb": 106.16796875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.093426700001146,
+     "cpu": 6.921875,
+     "user": 2.46875,
+     "kernel": 4.453125,
+     "peak_ws_mb": 92.0546875,
+     "peak_private_mb": 100.13671875,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.3356246999992436,
+     "cpu": 8.53125,
+     "user": 3.421875,
+     "kernel": 5.109375,
+     "peak_ws_mb": 94.578125,
+     "peak_private_mb": 103.83203125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    },
+    {
+     "wall": 1.0635341000015615,
+     "cpu": 6.859375,
+     "user": 2.4375,
+     "kernel": 4.421875,
+     "peak_ws_mb": 91.8671875,
+     "peak_private_mb": 101.39453125,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 2000
+    }
+   ]
+  }
+ },
+ "1M-word list (memory), -t 200": {
+  "args": [
+   "-u",
+   "http://127.0.0.1:18080/bench/FUZZ",
+   "-w",
+   "wl/1m.txt",
+   "-t",
+   "200",
+   "-mc",
+   "all",
+   "-fc",
+   "404"
+  ],
+  "expected_requests": 1000000,
+  "go": {
+   "wall_s": 224.02699629999915,
+   "wall_min_s": 224.02699629999915,
+   "wall_max_s": 224.02699629999915,
+   "cpu_s": 143.515625,
+   "peak_ws_mb": 162.37890625,
+   "peak_private_mb": 200.08984375,
+   "server_requests": 1000000,
+   "req_per_s": 4463.747746994203,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 1,
+   "raw": [
+    {
+     "wall": 224.02699629999915,
+     "cpu": 143.515625,
+     "user": 86.953125,
+     "kernel": 56.5625,
+     "peak_ws_mb": 162.37890625,
+     "peak_private_mb": 200.08984375,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1000000
+    }
+   ]
+  },
+  "go-nolimit": {
+   "wall_s": 17.756427299998904,
+   "wall_min_s": 17.756427299998904,
+   "wall_max_s": 17.756427299998904,
+   "cpu_s": 296.96875,
+   "peak_ws_mb": 207.421875,
+   "peak_private_mb": 245.50390625,
+   "server_requests": 1000000,
+   "req_per_s": 56317.63547389185,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 1,
+   "raw": [
+    {
+     "wall": 17.756427299998904,
+     "cpu": 296.96875,
+     "user": 194.015625,
+     "kernel": 102.953125,
+     "peak_ws_mb": 207.421875,
+     "peak_private_mb": 245.50390625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1000000
+    }
+   ]
+  },
+  "rs": {
+   "wall_s": 24.401253999998517,
+   "wall_min_s": 24.401253999998517,
+   "wall_max_s": 24.401253999998517,
+   "cpu_s": 200.515625,
+   "peak_ws_mb": 86.62109375,
+   "peak_private_mb": 86.87890625,
+   "server_requests": 1000000,
+   "req_per_s": 40981.50037699132,
+   "all_exit_ok": true,
+   "requests_ok": true,
+   "runs": 1,
+   "raw": [
+    {
+     "wall": 24.401253999998517,
+     "cpu": 200.515625,
+     "user": 96.421875,
+     "kernel": 104.09375,
+     "peak_ws_mb": 86.62109375,
+     "peak_private_mb": 86.87890625,
+     "rc": 0,
+     "stderr_tail": "",
+     "server_requests": 1000000
+    }
+   ]
+  }
+ }
+}

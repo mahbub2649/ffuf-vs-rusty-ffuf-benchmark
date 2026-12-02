@@ -1,0 +1,192 @@
+{
+ "HTTPS (TLS, cert not verified)": {
+  "go": {
+   "ok": true,
+   "info": "3/3 matched over HTTP/1.1"
+  },
+  "rs": {
+   "ok": true,
+   "info": "3/3 matched over HTTP/1.1"
+  }
+ },
+ "HTTP/2 over TLS (-http2)": {
+  "go": {
+   "ok": true,
+   "info": "3/3 matched over HTTP/2"
+  },
+  "rs": {
+   "ok": true,
+   "info": "3/3 matched over HTTP/2"
+  }
+ },
+ "custom SNI (-sni)": {
+  "go": {
+   "ok": true,
+   "info": "3/3 carried SNI bench.local"
+  },
+  "rs": {
+   "ok": true,
+   "info": "3/3 carried SNI bench.local"
+  }
+ },
+ "Host header override (vhost fuzzing)": {
+  "go": {
+   "ok": true,
+   "info": "3/3 sent Host: <word>.example"
+  },
+  "rs": {
+   "ok": true,
+   "info": "3/3 sent Host: <word>.example"
+  }
+ },
+ "HTTP proxy (-x)": {
+  "go": {
+   "ok": true,
+   "info": "1000/1000 requests went through the proxy"
+  },
+  "rs": {
+   "ok": true,
+   "info": "1000/1000 requests went through the proxy"
+  }
+ },
+ "replay proxy (-replay-proxy, matches only)": {
+  "go": {
+   "ok": true,
+   "info": "20 replayed for 20 matches"
+  },
+  "rs": {
+   "ok": true,
+   "info": "20 replayed for 20 matches"
+  }
+ },
+ "-json newline-delimited output": {
+  "go": {
+   "ok": true,
+   "info": "42 records, fields ok=True"
+  },
+  "rs": {
+   "ok": true,
+   "info": "42 records, fields ok=True"
+  }
+ },
+ "-of all (json ejson html md csv ecsv)": {
+  "go": {
+   "ok": true,
+   "info": "6 files=True, csv rows=42, json results=42"
+  },
+  "rs": {
+   "ok": true,
+   "info": "6 files=True, csv rows=42, json results=42"
+  }
+ },
+ "-od per-result request/response files": {
+  "go": {
+   "ok": true,
+   "info": "20 files for 20 matches"
+  },
+  "rs": {
+   "ok": true,
+   "info": "20 files for 20 matches"
+  }
+ },
+ "-audit-log (every request + response)": {
+  "go": {
+   "ok": true,
+   "info": "{'*ffuf.Config': 1, '*ffuf.Request': 100, '*ffuf.Response': 100}"
+  },
+  "rs": {
+   "ok": true,
+   "info": "{'*ffuf.Config': 1, '*ffuf.Request': 100, '*ffuf.Response': 100}"
+  }
+ },
+ "-debug-log": {
+  "go": {
+   "ok": true,
+   "info": "3/3 failures logged"
+  },
+  "rs": {
+   "ok": true,
+   "info": "3/3 failures logged"
+  }
+ },
+ "FFUFHASH + -search maps a hash back to its request": {
+  "go": {
+   "ok": true,
+   "info": "hash 9914a2 -> request line found=True"
+  },
+  "rs": {
+   "ok": true,
+   "info": "hash d2aa32 -> request line found=True"
+  }
+ },
+ "-config TOML file": {
+  "go": {
+   "ok": true,
+   "info": "20 results, all 200"
+  },
+  "rs": {
+   "ok": true,
+   "info": "20 results, all 200"
+  }
+ },
+ "-preflight + -preflight-var (CSRF-style token)": {
+  "go": {
+   "ok": true,
+   "info": "3/3 requests carried the captured token"
+  },
+  "rs": {
+   "ok": true,
+   "info": "3/3 requests carried the captured token"
+  }
+ },
+ "-input-cmd (external generator)": {
+  "go": {
+   "ok": true,
+   "info": "['w0', 'w1', 'w2', 'w3', 'w4']"
+  },
+  "rs": {
+   "ok": true,
+   "info": "['w0', 'w1', 'w2', 'w3', 'w4']"
+  }
+ },
+ "-rate 200 (1000 requests => ~5.0s)": {
+  "go": {
+   "ok": true,
+   "info": "1000 req at -rate 200 took 5.09s (ideal 5.0s)"
+  },
+  "rs": {
+   "ok": true,
+   "info": "1000 req at -rate 200 took 5.25s (ideal 5.0s)"
+  }
+ },
+ "-p 0.1 delay (-t 5, 100 requests => ~2s)": {
+  "go": {
+   "ok": true,
+   "info": "took 2.13s (ideal 2.0s)"
+  },
+  "rs": {
+   "ok": true,
+   "info": "took 2.22s (ideal 2.0s)"
+  }
+ },
+ "-se stops on spurious errors": {
+  "go": {
+   "ok": true,
+   "info": "stopped after 51/10000 requests"
+  },
+  "rs": {
+   "ok": true,
+   "info": "stopped after 51/10000 requests"
+  }
+ },
+ "-maxtime-job 2 per recursion job": {
+  "go": {
+   "ok": true,
+   "info": "job stopped, total 2.50s"
+  },
+  "rs": {
+   "ok": true,
+   "info": "job stopped, total 2.17s"
+  }
+ }
+}

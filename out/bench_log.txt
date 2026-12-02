@@ -1,0 +1,45 @@
+startup (1 request)  (10 runs each) ..............................
+   go          wall    0.07s         15 req/s  cpu    0.06s  peak   13.9 MB  reqs_ok=True
+   go-nolimit  wall    0.07s         15 req/s  cpu    0.06s  peak   13.8 MB  reqs_ok=True
+   rs          wall    0.05s         19 req/s  cpu    0.05s  peak    9.9 MB  reqs_ok=True
+100k words, -t 40 (default)  (5 runs each) ...............
+   go          wall   23.32s      4,289 req/s  cpu   15.64s  peak   38.1 MB  reqs_ok=True
+   go-nolimit  wall    2.63s     38,085 req/s  cpu   35.47s  peak   52.2 MB  reqs_ok=True
+   rs          wall    3.13s     31,949 req/s  cpu   17.34s  peak   19.7 MB  reqs_ok=True
+100k words, -t 100  (5 runs each) ...............
+   go          wall   22.93s      4,361 req/s  cpu   16.36s  peak   38.5 MB  reqs_ok=True
+   go-nolimit  wall    2.41s     41,479 req/s  cpu   34.52s  peak   59.7 MB  reqs_ok=True
+   rs          wall    2.35s     42,482 req/s  cpu   19.97s  peak   24.6 MB  reqs_ok=True
+100k words, -t 200  (5 runs each) ...............
+   go          wall   23.18s      4,313 req/s  cpu   17.42s  peak   38.4 MB  reqs_ok=True
+   go-nolimit  wall    2.47s     40,450 req/s  cpu   34.00s  peak   65.4 MB  reqs_ok=True
+   rs          wall    2.40s     41,619 req/s  cpu   19.09s  peak   29.3 MB  reqs_ok=True
+100k + regex matcher & filters  (5 runs each) ...............
+   go          wall   22.96s      4,356 req/s  cpu   19.38s  peak   36.9 MB  reqs_ok=True
+   go-nolimit  wall    2.81s     35,639 req/s  cpu   41.80s  peak   65.4 MB  reqs_ok=True
+   rs          wall    2.33s     43,010 req/s  cpu   20.55s  peak   22.1 MB  reqs_ok=True
+100k + autocalibration  (5 runs each) ...............
+   go          wall   23.05s      4,339 req/s  cpu   16.77s  peak   36.0 MB  reqs_ok=True
+   go-nolimit  wall    2.53s     39,579 req/s  cpu   34.70s  peak   60.8 MB  reqs_ok=True
+   rs          wall    2.36s     42,435 req/s  cpu   19.50s  peak   22.8 MB  reqs_ok=True
+clusterbomb 1000x100  (5 runs each) ...............
+   go          wall   23.15s      4,320 req/s  cpu   18.97s  peak   29.8 MB  reqs_ok=True
+   go-nolimit  wall    2.86s     34,964 req/s  cpu   38.27s  peak   51.7 MB  reqs_ok=True
+   rs          wall    2.31s     43,236 req/s  cpu   18.98s  peak   23.3 MB  reqs_ok=True
+50k gzip-encoded responses  (5 runs each) ...............
+   go          wall   15.65s      3,196 req/s  cpu   15.59s  peak   34.3 MB  reqs_ok=True
+   go-nolimit  wall    5.78s      8,645 req/s  cpu   24.09s  peak   44.1 MB  reqs_ok=True
+   rs          wall    5.85s      8,550 req/s  cpu   16.59s  peak   23.2 MB  reqs_ok=True
+20k @ 20ms server latency, -t 100  (5 runs each) ...............
+   go          wall    9.49s      2,107 req/s  cpu    3.14s  peak   29.0 MB  reqs_ok=True
+   go-nolimit  wall    4.40s      4,542 req/s  cpu   11.83s  peak   35.2 MB  reqs_ok=True
+   rs          wall    4.25s      4,705 req/s  cpu    5.92s  peak   19.1 MB  reqs_ok=True
+2k x 1 MiB bodies, -t 50  (5 runs each) ...............
+   go          wall    1.72s      1,163 req/s  cpu   10.23s  peak   92.7 MB  reqs_ok=True
+   go-nolimit  wall    1.10s      1,814 req/s  cpu   12.08s  peak  125.8 MB  reqs_ok=True
+   rs          wall    1.09s      1,829 req/s  cpu    7.28s  peak   94.6 MB  reqs_ok=True
+1M-word list (memory), -t 200  (1 runs each) ...
+   go          wall  224.03s      4,464 req/s  cpu  143.52s  peak  162.4 MB  reqs_ok=True
+   go-nolimit  wall   17.76s     56,318 req/s  cpu  296.97s  peak  207.4 MB  reqs_ok=True
+   rs          wall   24.40s     40,982 req/s  cpu  200.52s  peak   86.6 MB  reqs_ok=True
+saved out\bench_results.json

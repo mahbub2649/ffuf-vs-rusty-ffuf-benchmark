@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ffuf Ticker Bottleneck</title>
+<style>
+:root {
+  --bg: #fbfaf7; --surface: #ffffff; --text: #1d1f23; --muted: #5d6470; --line: #e3e1da;
+  --accent: #2f6fdb; --bad: #c2412d; --good: #1f8a4c; --warn: #b7791f;
+  --code-bg: #f3f1ec; --hl-bad: #fbe4df; --hl-good: #dff3e6;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b; --surface: #1d2025; --text: #e7e8ea; --muted: #9aa1ac; --line: #30343b;
+    --accent: #6ea0ff; --bad: #ff7a63; --good: #4cc77f; --warn: #e6b35a;
+    --code-bg: #23262c; --hl-bad: #3a2320; --hl-good: #1d3326;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171b; --surface: #1d2025; --text: #e7e8ea; --muted: #9aa1ac; --line: #30343b;
+  --accent: #6ea0ff; --bad: #ff7a63; --good: #4cc77f; --warn: #e6b35a;
+  --code-bg: #23262c; --hl-bad: #3a2320; --hl-good: #1d3326;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 920px; margin: 0 auto; padding: 40px 16px 80px; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1.3rem; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+p { margin: 0 0 14px; }
+.lede { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+code { font-family: var(--mono); font-size: .9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { font-family: var(--mono); font-size: 13.5px; line-height: 1.55; background: var(--code-bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 16px; }
+pre code { background: none; padding: 0; }
+.file { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 0 0 4px; }
+.bad { background: var(--hl-bad); display: block; margin: 0 -16px; padding: 0 16px; }
+.good { background: var(--hl-good); display: block; margin: 0 -16px; padding: 0 16px; }
+.cmt { color: var(--muted); }
+.tldr { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--bad);
+  border-radius: 8px; padding: 16px 20px; margin: 0 0 8px; }
+.tldr p:last-child { margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.stat .n { font-size: 1.7rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.stat .l { color: var(--muted); font-size: .88rem; }
+.n.bad-t { color: var(--bad); } .n.good-t { color: var(--good); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 0 16px; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+td.num, th.num { text-align: right; }
+.figure { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 0 0 16px; overflow-x: auto; }
+.figure svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.caption { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+svg text { fill: var(--text); font-family: system-ui, sans-serif; font-size: 13px; }
+svg .muted { fill: var(--muted); font-size: 12px; }
+svg .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+svg .box-bad { fill: var(--hl-bad); stroke: var(--bad); stroke-width: 1.5; }
+svg .box-good { fill: var(--hl-good); stroke: var(--good); stroke-width: 1.5; }
+svg .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+svg .arrow-bad { stroke: var(--bad); stroke-width: 1.5; fill: none; marker-end: url(#ahb); }
+svg .ah { fill: var(--muted); } svg .ahb { fill: var(--bad); }
+svg .tick { stroke: var(--accent); stroke-width: 2; }
+svg .req { fill: var(--good); }
+svg .drop { stroke: var(--bad); stroke-width: 1.5; }
+ol, ul { padding-left: 22px; margin: 0 0 14px; } li { margin-bottom: 6px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } h1 { font-size: 1.5rem; } }
+.foot { color: var(--muted); font-size: .85rem; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Why stock ffuf tops out at ~4,400 requests/second on Windows</h1>
+<p class="lede">One line in the dispatch loop waits on a 1&nbsp;µs <code>time.Ticker</code> before every request, even when you never asked for rate limiting. The ticker can't actually tick every microsecond, so it sets the speed limit for the whole scan.</p>
+
+<div class="tldr">
+<p><strong>In one sentence:</strong> ffuf sends requests one-at-a-time from a single loop, and that loop must receive a "tick" before each send. On this machine a tick arrives roughly every 230&nbsp;µs, so the loop can never exceed ~4,400 sends per second, no matter how many threads (<code>-t</code>) you give it.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n bad-t">~4,350 req/s</div><div class="l">stock ffuf at -t 40, 100 <em>and</em> 200</div></div>
+  <div class="stat"><div class="n good-t">~40,000 req/s</div><div class="l">same code, that one wait made conditional</div></div>
+  <div class="stat"><div class="n">≈ 9×</div><div class="l">speed-up from a 4-line patch</div></div>
+  <div class="stat"><div class="n">≈ 230 µs</div><div class="l">effective time per tick (1 ÷ 4,350/s)</div></div>
+</div>
+
+<h2>1. The code</h2>
+
+<h3>Where the ticker is created</h3>
+<p class="file">ffuf-go/pkg/engine/rate.go: NewRateThrottle()</p>
+<pre><code>if conf.Rate &gt; 0 {
+    r.rateCounter = ring.New(int(conf.Rate * 5))
+    ratemicros := 1000000 / conf.Rate
+    r.RateLimiter = time.NewTicker(time.Microsecond * time.Duration(ratemicros))
+} else {
+    r.rateCounter = ring.New(conf.Threads * 5)
+<span class="bad">    <span class="cmt">//Million rps is probably a decent hardcoded upper speedlimit</span>
+    r.RateLimiter = time.NewTicker(time.Microsecond * 1)</span>
+}</code></pre>
+<p>With no <code>-rate</code>, ffuf still creates a ticker, with a 1&nbsp;µs period. The comment shows the intent: a ceiling of a million requests per second, high enough to never matter.</p>
+
+<h3>Where every request waits on it</h3>
+<p class="file">ffuf-go/pkg/engine/job.go: startExecution(), the dispatch loop</p>
+<pre><code>for {
+    hasNext := j.Input.Next()
+    if !hasNext || j.isSkipQueue() { break }
+
+    j.CheckStop()                 <span class="cmt">// -maxtime, -sf, -se ... only checked here</span>
+    if !j.isRunning() { break }
+    j.pauseCheckpoint()
+
+    threadlimiter &lt;- true          <span class="cmt">// wait for a free thread slot (-t)</span>
+<span class="bad">    &lt;-j.Rate.RateLimiter.C         <span class="cmt">// wait for the next tick: ALWAYS, even without -rate</span></span>
+
+    nextInput := j.Input.Value()
+    j.incCounter()
+    go func() {                    <span class="cmt">// the actual HTTP request runs in a goroutine</span>
+        defer func() { &lt;-threadlimiter }()
+        j.runTask(ctx, nextInput, nextPosition, false)
+    }()
+}</code></pre>
+
+<h2>2. The flow</h2>
+<p>Requests run in parallel, but they are <em>launched</em> by one serial loop. Anything slow inside that loop caps the launch rate, and therefore the total throughput.</p>
+
+<div class="figure">
+<svg viewBox="0 0 860 300" role="img" aria-label="Dispatch loop flow: next word, check stop, wait for thread slot, wait for tick, then launch goroutine; the tick wait is the bottleneck">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker>
+    <marker id="ahb" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="ahb" d="M0,0 L8,4 L0,8 z"/></marker>
+  </defs>
+  <text x="20" y="24" class="muted">ONE goroutine: the dispatch loop (serial)</text>
+  <rect class="box" x="20" y="40" width="130" height="54" rx="8"/>
+  <text x="85" y="63" text-anchor="middle">Input.Next()</text>
+  <text x="85" y="81" text-anchor="middle" class="muted">next word</text>
+  <path class="arrow" d="M150 67 H180"/>
+  <rect class="box" x="182" y="40" width="130" height="54" rx="8"/>
+  <text x="247" y="63" text-anchor="middle">CheckStop()</text>
+  <text x="247" y="81" text-anchor="middle" class="muted">maxtime, -sf …</text>
+  <path class="arrow" d="M312 67 H342"/>
+  <rect class="box" x="344" y="40" width="150" height="54" rx="8"/>
+  <text x="419" y="63" text-anchor="middle">threadlimiter ← true</text>
+  <text x="419" y="81" text-anchor="middle" class="muted">free slot? (-t)</text>
+  <path class="arrow" d="M494 67 H524"/>
+  <rect class="box-bad" x="526" y="40" width="150" height="54" rx="8"/>
+  <text x="601" y="63" text-anchor="middle" font-weight="600">← RateLimiter.C</text>
+  <text x="601" y="81" text-anchor="middle" class="muted">wait ~230 µs</text>
+  <path class="arrow" d="M676 67 H706"/>
+  <rect class="box" x="708" y="40" width="132" height="54" rx="8"/>
+  <text x="774" y="63" text-anchor="middle">go runTask()</text>
+  <text x="774" y="81" text-anchor="middle" class="muted">launch request</text>
+  <path class="arrow" d="M774 94 V130 H85 V96"/>
+  <text x="430" y="124" text-anchor="middle" class="muted">loop back for the next word</text>
+
+  <text x="20" y="168" class="muted">MANY goroutines: the requests (parallel, up to -t at once)</text>
+  <g>
+    <rect class="box-good" x="610" y="182" width="230" height="26" rx="6"/><text x="725" y="200" text-anchor="middle">request #1  (~1 ms on loopback)</text>
+    <rect class="box-good" x="610" y="214" width="230" height="26" rx="6"/><text x="725" y="232" text-anchor="middle">request #2</text>
+    <rect class="box-good" x="610" y="246" width="230" height="26" rx="6"/><text x="725" y="264" text-anchor="middle">request #3 …</text>
+  </g>
+  <path class="arrow-bad" d="M601 96 V150 H560 V195 H606"/>
+  <text x="20" y="200">Each request finishes in ~1 ms, so 40 threads <tspan font-weight="600">could</tspan> do 40,000/s,</text>
+  <text x="20" y="222">but new ones are only launched once per tick:</text>
+  <text x="20" y="250" font-weight="600" fill="var(--bad)">1 launch per ~230 µs  =  ~4,350 launches per second, max.</text>
+  <text x="20" y="276" class="muted">Most of the -t slots sit idle waiting for work.</text>
+</svg>
+<p class="caption">The red box is the only step whose cost doesn't depend on the target or the thread count.</p>
+</div>
+
+<h2>3. Why a "1 µs ticker" doesn't give a million ticks per second</h2>
+<p>A Go <code>time.Ticker</code> is a promise to send on a channel <em>about</em> every period. Two details make the 1&nbsp;µs setting meaningless:</p>
+<ol>
+  <li><strong>The OS can't wake up that often.</strong> Each tick needs the Go runtime's timer machinery to fire and hand the value to the waiting goroutine. On this Windows machine that cycle takes about 230&nbsp;µs end to end, not 1&nbsp;µs.</li>
+  <li><strong>Missed ticks are thrown away, not saved up.</strong> The ticker channel holds at most one pending tick. If 230 ticks "should" have happened, the loop still receives just one. There's no burst to catch up.</li>
+</ol>
+
+<div class="figure">
+<svg viewBox="0 0 860 170" role="img" aria-label="Timeline: intended ticks every microsecond versus actual delivered ticks about every 230 microseconds, with one request launched per delivered tick">
+  <text x="20" y="22" class="muted">Intended: a tick every 1 µs (crossed out = dropped, channel already full or never fired)</text>
+  <line x1="20" y1="40" x2="840" y2="40" stroke="var(--line)"/>
+  <g class="drop">
+    <line x1="30" y1="32" x2="30" y2="48"/><line x1="42" y1="32" x2="42" y2="48"/><line x1="54" y1="32" x2="54" y2="48"/>
+    <line x1="66" y1="32" x2="66" y2="48"/><line x1="78" y1="32" x2="78" y2="48"/><line x1="90" y1="32" x2="90" y2="48"/>
+    <line x1="102" y1="32" x2="102" y2="48"/><line x1="114" y1="32" x2="114" y2="48"/><line x1="126" y1="32" x2="126" y2="48"/>
+    <line x1="138" y1="32" x2="138" y2="48"/><line x1="150" y1="32" x2="150" y2="48"/><line x1="162" y1="32" x2="162" y2="48"/>
+  </g>
+  <text x="180" y="45" class="muted">… thousands more that never reach the loop</text>
+  <text x="20" y="84" class="muted">Actual: a tick delivered roughly every 230 µs</text>
+  <line x1="20" y1="104" x2="840" y2="104" stroke="var(--line)"/>
+  <g class="tick">
+    <line x1="40" y1="94" x2="40" y2="114"/><line x1="240" y1="94" x2="240" y2="114"/><line x1="440" y1="94" x2="440" y2="114"/>
+    <line x1="640" y1="94" x2="640" y2="114"/><line x1="840" y1="94" x2="840" y2="114"/>
+  </g>
+  <g class="req"><circle cx="40" cy="134" r="6"/><circle cx="240" cy="134" r="6"/><circle cx="440" cy="134" r="6"/><circle cx="640" cy="134" r="6"/><circle cx="840" cy="134" r="6"/></g>
+  <text x="140" y="138" text-anchor="middle" class="muted">230 µs</text>
+  <text x="340" y="138" text-anchor="middle" class="muted">230 µs</text>
+  <text x="540" y="138" text-anchor="middle" class="muted">230 µs</text>
+  <text x="740" y="138" text-anchor="middle" class="muted">230 µs</text>
+  <text x="20" y="162" class="muted">● = one request launched. 1 s ÷ 230 µs ≈ 4,350 requests per second.</text>
+</svg>
+</div>
+
+<p><strong>Caveat:</strong> I measured only on Windows. Go's timers are finer on Linux and macOS, so the ceiling there is probably much higher, but every request still pays a timer wake-up it doesn't need. Worth checking on Linux before reporting it as Windows-only or universal.</p>
+
+<h2>4. The evidence</h2>
+<p>If threads were the limit, more threads would mean more speed. They don't, and that's the giveaway. Measured on 100,000 requests against a local server, median of 5 runs:</p>
+<table>
+  <thead><tr><th>Threads (<code>-t</code>)</th><th class="num">Stock ffuf</th><th class="num">ffuf, wait made conditional</th><th class="num">Rust port</th></tr></thead>
+  <tbody>
+    <tr><td>40 (default)</td><td class="num">4,289 req/s</td><td class="num">38,085 req/s</td><td class="num">31,949 req/s</td></tr>
+    <tr><td>100</td><td class="num">4,361 req/s</td><td class="num">41,479 req/s</td><td class="num">42,482 req/s</td></tr>
+    <tr><td>200</td><td class="num">4,313 req/s</td><td class="num">40,450 req/s</td><td class="num">41,619 req/s</td></tr>
+    <tr><td>200, 1M words</td><td class="num">4,464 req/s (224 s)</td><td class="num">56,318 req/s (17.8 s)</td><td class="num">40,982 req/s (24.4 s)</td></tr>
+  </tbody>
+</table>
+<p>Stock ffuf stays flat at ~4,300–4,460 req/s whether it has 40 or 200 threads. Change only the tick wait and it jumps ~9×. The full numbers and method are in <code>REPORT.md</code>.</p>
+
+<h2>5. The fix</h2>
+<div class="two">
+<div>
+<h3>Before</h3>
+<pre><code><span class="cmt">// Ratelimiter handles the rate ticker</span>
+<span class="bad">&lt;-j.Rate.RateLimiter.C</span></code></pre>
+</div>
+<div>
+<h3>After (the patch I benchmarked)</h3>
+<pre><code><span class="cmt">// Ratelimiter handles the rate ticker</span>
+<span class="good">if j.Rate.CurrentConfiguredRate() &gt; 0 {
+    &lt;-j.Rate.RateLimiter.C
+}</span></code></pre>
+</div>
+</div>
+<p>That's the whole change (in <code>ffuf-go-nolimit/pkg/engine/job.go</code>). <code>-rate N</code> still works exactly as before, because the ticker is still used whenever a rate is set. <code>CurrentConfiguredRate()</code> takes the existing mutex, so changing the rate from the interactive console (<code>rate 0</code> or <code>rate 50</code>) still takes effect.</p>
+
+<h3>Options to suggest to the maintainer</h3>
+<ul>
+  <li><strong>Minimal:</strong> the 4-line patch above.</li>
+  <li><strong>No lock per request:</strong> keep an atomic "rate enabled" flag that <code>ChangeRate</code> updates, and check that instead.</li>
+  <li><strong>Cleanest:</strong> replace the ticker with <code>golang.org/x/time/rate</code>'s <code>Limiter</code>, which handles "unlimited" (<code>rate.Inf</code>) and bursts properly.</li>
+</ul>
+
+<h3>Two related issues in the same place</h3>
+<ol>
+  <li><strong>Preflight requests pay the same tax.</strong> <code>NewJob</code> sets <code>conf.RateLimitFunc = func() { &lt;-j.Rate.RateLimiter.C }</code>. That's the same unconditional wait, applied to every <code>-preflight</code>/<code>-postflight</code> request.</li>
+  <li><strong><code>-maxtime</code> can't fire while the loop is stuck.</strong> <code>CheckStop()</code> only runs at the top of this loop. If every thread is blocked on a hung target, the loop waits at <code>threadlimiter &lt;- true</code> and never re-checks the clock. Measured: <code>-maxtime 5 -timeout 60</code> against a hanging server ran for <strong>120 s</strong>. A small watchdog goroutine fixes it; the Rust port stops at 5.1 s.</li>
+</ol>
+
+<h2>6. How the Rust port avoids it</h2>
+<pre><code><span class="cmt">// rusty-ffuf/src/engine.rs: RateThrottle::acquire()</span>
+let rate = self.rate.load(Relaxed);
+<span class="good">if rate &lt;= 0 {
+    return;               // no -rate: no limiter at all, zero cost
+}</span>
+<span class="cmt">// otherwise sleep until the next slot (idle time doesn't build a burst)</span></code></pre>
+<p>It also has no single dispatch loop. It runs <code>-t</code> long-lived workers that each fetch their own next word, so there is no one serial step to bottleneck on. A separate watchdog enforces <code>-maxtime</code> even when every worker is stuck.</p>
+
+<h2>7. Reproduce it yourself</h2>
+<pre><code><span class="cmt"># any fast local server works; this repo's test target:</span>
+bin\target.exe -addr 127.0.0.1:18080
+
+<span class="cmt"># same scan, two thread counts. If req/s barely moves, it's the ticker.</span>
+ffuf -w wl\100k.txt -u http://127.0.0.1:18080/bench/FUZZ -t 40  -mc all -fc 404 -s -noninteractive
+ffuf -w wl\100k.txt -u http://127.0.0.1:18080/bench/FUZZ -t 200 -mc all -fc 404 -s -noninteractive</code></pre>
+<p>Both take about 23 seconds with stock ffuf. With the patched build or the Rust port they take about 2.5 seconds.</p>
+
+<p class="foot">Measured on 2× Xeon E5-2650 v2 (32 logical CPUs), Windows 10.0.22000, Go 1.27.4, ffuf commit 8d65e03, local loopback target. Numbers from <code>out/bench_results.json</code>.</p>
+</main>
+</body>
+</html>
