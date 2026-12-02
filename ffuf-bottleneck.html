@@ -218,6 +218,17 @@ ol, ul { padding-left: 22px; margin: 0 0 14px; } li { margin-bottom: 6px; }
     <tr><td>200, 1M words</td><td class="num">4,464 req/s (224 s)</td><td class="num">56,318 req/s (17.8 s)</td><td class="num">40,982 req/s (24.4 s)</td></tr>
   </tbody>
 </table>
+<h3>Is it just how the Go binary was built? No.</h3>
+<p>The table above used my own build of the ffuf source. The <strong>official ffuf 2.3.0 Windows release</strong> (<code>ffuf_2.3.0_windows_amd64.zip</code>, SHA-256 verified against the maintainers' checksums) shows the same ceiling (median of 3 runs, 100k requests):</p>
+<table>
+  <thead><tr><th>Binary</th><th class="num">-t 40</th><th class="num">-t 200</th></tr></thead>
+  <tbody>
+    <tr><td>Official ffuf 2.3.0 release, unmodified</td><td class="num">4,466 req/s (22.39 s)</td><td class="num">4,291 req/s (23.31 s)</td></tr>
+    <tr><td>Stock source, my build (v2.3.0 + 7 commits)</td><td class="num">4,437 req/s (22.54 s)</td><td class="num">4,468 req/s (22.38 s)</td></tr>
+    <tr><td>Stock source + the 4-line patch</td><td class="num">38,254 req/s (2.61 s)</td><td class="num">41,683 req/s (2.40 s)</td></tr>
+  </tbody>
+</table>
+<p>v2.3.0's own <code>job.go</code> has the same unconditional wait at line 360. Run it yourself with <code>official_check.py</code>.</p>
 <p>Stock ffuf stays flat at ~4,300–4,460 req/s whether it has 40 or 200 threads. Change only the tick wait and it jumps ~9×. The full numbers and method are in <code>REPORT.md</code>.</p>
 
 <h2>5. The fix</h2>

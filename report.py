@@ -67,6 +67,17 @@ def main():
                 L.append(f"| {name} | {row[0]} | {row[1]} | **{row[2]}** |")
         L.append("")
 
+    oc = load("official_check.json")
+    if oc:
+        L.append("## Official ffuf release check\n")
+        L.append("Rules out build differences: the maintainers' own `ffuf_2.3.0_windows_amd64.zip` (SHA-256 verified) vs our build of the stock source vs the patched control. 100k requests, median of the listed runs.\n")
+        L.append("| Binary | -t | wall | req/s | runs (s) |")
+        L.append("|---|---|---|---|---|")
+        for k, v in oc.items():
+            name, t = k.split(" | ")
+            L.append(f"| {name} | {t.replace('-t ', '')} | {v['wall_s']:.2f}s | {v['req_per_s']:,} | {', '.join(str(x) for x in v['runs'])} |")
+        L.append("")
+
     if r:
         L.append("## Reliability\n")
         for name, v in r.items():

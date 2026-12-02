@@ -40,6 +40,19 @@ CPU per request (µs, user+kernel) for the high-volume scenarios:
 | 20k @ 20ms server latency, -t 100 | 157 | 591 | **296** |
 | 1M-word list (memory), -t 200 | 144 | 297 | **201** |
 
+## Official ffuf release check
+
+Rules out build differences: the maintainers' own `ffuf_2.3.0_windows_amd64.zip` (SHA-256 verified) vs our build of the stock source vs the patched control. 100k requests, median of the listed runs.
+
+| Binary | -t | wall | req/s | runs (s) |
+|---|---|---|---|---|
+| official ffuf 2.3.0 release | 40 | 22.39s | 4,466 | 21.16, 22.41, 22.39 |
+| official ffuf 2.3.0 release | 200 | 23.31s | 4,291 | 23.66, 23.31, 22.52 |
+| stock source, our build (8d65e03) | 40 | 22.54s | 4,437 | 22.57, 22.54, 22.14 |
+| stock source, our build (8d65e03) | 200 | 22.38s | 4,468 | 22.13, 22.38, 22.41 |
+| stock source + 4-line patch | 40 | 2.61s | 38,254 | 2.63, 2.61, 2.61 |
+| stock source + 4-line patch | 200 | 2.40s | 41,683 | 2.4, 2.26, 2.4 |
+
 ## Reliability
 
 ### R1 request integrity & exact results (100k)

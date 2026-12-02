@@ -64,6 +64,18 @@ That's why the bench has a **control**: ffuf with only that wait made conditiona
 - rusty-ffuf is **faster in 7 of 11 scenarios**, roughly tied in 2, and **slower in 2**: `-t 40` (3.13 s vs 2.63 s) and the 1M-word run (24.4 s vs 17.8 s).
 - It uses **about half the CPU** and **less than half the peak memory** throughout.
 
+#### "Maybe it's just how you built Go ffuf?" No: the official release does the same
+
+All the stock numbers above come from our own build of the ffuf source (`go build -trimpath -ldflags "-s -w"`). To rule out the build, [`official_check.py`](official_check.py) runs the same 100k-request test against the **maintainers' own Windows binary**: `ffuf_2.3.0_windows_amd64.zip` from [ffuf's v2.3.0 release](https://github.com/ffuf/ffuf/releases/tag/v2.3.0), SHA-256 checked against the published `ffuf_2.3.0_checksums.txt`. Median of 3 runs:
+
+| Binary | `-t 40` | `-t 200` |
+|---|---|---|
+| **Official ffuf 2.3.0 release (unmodified)** | 22.39 s · 4,466 req/s | 23.31 s · 4,291 req/s |
+| Stock source, our build (`8d65e03` = v2.3.0 + 7) | 22.54 s · 4,437 req/s | 22.38 s · 4,468 req/s |
+| Stock source + 4-line patch | 2.61 s · 38,254 req/s | 2.40 s · 41,683 req/s |
+
+The official release hits the same ~4,400 req/s ceiling, unchanged by 5× more threads, and our build is within noise of it. v2.3.0's own `pkg/engine/job.go` contains the same unconditional `<-j.Rate.RateLimiter.C` (line 360). Only removing that wait lifts the cap. Raw data: [`out/official_check.json`](out/official_check.json).
+
 So "10× faster than ffuf" is true of the ffuf people actually run on Windows today, and mostly comes from that one line. Measured against the best Go can do, the honest summary is "comparable speed, half the resources". Results were measured on Windows only; Go's timers are finer-grained on Linux and macOS, where the stock cap is probably much higher. Linux runs are very welcome.
 
 ---
@@ -77,6 +89,7 @@ So "10× faster than ffuf" is true of the ffuf people actually run on Windows to
 | [`features.py`](features.py) | 19 feature checks per implementation: TLS, HTTP/2, SNI, Host override, `-x`, `-replay-proxy`, `-json`, `-of all`, `-od`, `-audit-log`, `-debug-log`, FFUFHASH `-search`, `-config`, `-preflight`, `-input-cmd`, `-rate`, `-p`, `-se`, `-maxtime-job`. |
 | [`reliability.py`](reliability.py) | 7 tests scored against ground truth (R1–R7 above). |
 | [`bench.py`](bench.py) | 11 performance scenarios. Wall time, CPU (`GetProcessTimes`) and peak memory (`GetProcessMemoryInfo`) per process; runs alternate between implementations; each run is checked against the server's request counter so skipped requests can't win. |
+| [`official_check.py`](official_check.py) | Runs the throughput test against the **official ffuf 2.3.0 Windows release** next to our build and the control, to rule out build differences. |
 | [`report.py`](report.py) | Renders `out/*.json` into [`REPORT.md`](REPORT.md). |
 | [`gen_wordlists.py`](gen_wordlists.py) | Seeded, deterministic wordlists (1 → 1M words). |
 | [`ffuf-go-nolimit/`](ffuf-go-nolimit/) | The control: ffuf `8d65e03` + the 4-line patch. |
@@ -96,12 +109,18 @@ mkdir bin
 git clone https://github.com/ffuf/ffuf ../ffuf && git -C ../ffuf checkout 8d65e03
 (cd ../ffuf && go build -trimpath -ldflags "-s -w" -o ../ffuf-vs-rusty-ffuf-benchmark/bin/ffuf-go.exe .)
 
+# 1b. (optional) the official ffuf release, to rule out build differences
+gh release download v2.3.0 -R ffuf/ffuf -p "ffuf_2.3.0_windows_amd64.zip" -p "ffuf_2.3.0_checksums.txt" -D official
+(cd official && sha256sum -c --ignore-missing ffuf_2.3.0_checksums.txt && unzip -o ffuf_2.3.0_windows_amd64.zip)
+
 # 2. the control (ffuf + 4-line patch, vendored here)
 (cd ffuf-go-nolimit && go build -trimpath -ldflags "-s -w" -o ../bin/ffuf-go-nolimit.exe .)
 
-# 3. rusty-ffuf
+# 3. rusty-ffuf: build it...
 git clone https://github.com/mahbub2649/rusty-ffuf ../rusty-ffuf
 (cd ../rusty-ffuf && cargo build --release) && cp ../rusty-ffuf/target/release/ffuf.exe bin/ffuf-rs.exe
+#    ...or use the published Windows release
+#    gh release download v0.1.0 -R mahbub2649/rusty-ffuf -D rel && (cd rel && sha256sum -c checksums.txt && unzip rusty-ffuf_0.1.0_windows_amd64.zip) && cp rel/ffuf.exe bin/ffuf-rs.exe
 
 # 4. target server + wordlists
 (cd target && go build -o ../bin/target.exe .)
@@ -113,6 +132,7 @@ python -I parity.py
 python -I features.py
 python -I reliability.py
 python -I bench.py 5        # ~30 min; `python -I bench.py 3 "-t 200"` to filter scenarios
+python -I official_check.py # official release vs our build vs control (~5 min)
 python -I report.py         # -> REPORT.md
 ```
 
